@@ -16,3 +16,15 @@ for (i in 1:length(Oak_phylo2)) {
 }
 
 ```
+
+
+Predictor variables are typically stored in raster files. The different raster layers can be efficiently handled in R using the utilities of the raster package. mopa uses as input this type of raster objects. In particular, multiple layers can be arranged in a collection of RasterLayers objects called a RasterStack (see ?raster::raster for more information on raster objects).
+
+```r
+# RatserStack of environmental variables
+data(biostack)
+plot(biostack)
+```
+
+The regularly distributed grid points covering the continental area can be created with functions from the raster and sp packages as follows:
+
