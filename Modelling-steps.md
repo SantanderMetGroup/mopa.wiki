@@ -10,8 +10,18 @@ data(Oak_phylo2)
 
 # Map
 plot(wrld, asp = 1, xlim= c(-10,50), ylim=c(40,60))
+
 for (i in 1:length(Oak_phylo2)) {
         points(Oak_phylo2[[i]], pch = "*", cex = 0.5, col = colors()[i*50])
 }
 
+```
+
+
+Predictor variables are typically stored in raster files. The different raster layers can be efficiently handled in R using the utilities of the raster package. mopa uses as input this type of raster objects. In particular, multiple layers can be arranged in a collection of RasterLayers objects called a RasterStack (see ?raster::raster for more information on raster objects).
+
+```r
+# RatserStack of environmental variables
+data(biostack)
+plot(biostack)
 ```
