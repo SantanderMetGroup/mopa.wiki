@@ -1,0 +1,18 @@
+## Data pre-processing
+
+In Iturbide et al., 2015, we indicate the adequacy of using different ecotypes for modelling species distributions. Thus, functions in the mopa package are intended to deal with more than one group of presences simultaneously. In this
+example, we use a list of 2 different Oak haplotypes (H11 and H5, see Table 1 in the manuscript), but the same steps may be followed in a joint analysis of multiple species. Of course, the most typical case (i.e., dealing with with a single group of species) can be also easily accomplished by providing a data.frame. The data set of species in this example is Oak_phylo2 and is provided with the mopa package. This is a modified subset of the Quercus sp Europe Petit 2002 database (Petit et al., 2002b), which is available in the Georeferenced Database of Genetic Diversity or (GD)2 . To aid in map representation, a dataset called wrld containing a World map is also included in the package.
+
+```r
+# Load map and Oak data
+data(wrld)
+data(Oak_phylo2)
+
+# Map
+plot(wrld, asp = 1, xlim= c(-10,50), ylim=c(40,60))
+
+for (i in 1:length(Oak_phylo2)) {
+        points(Oak_phylo2[[i]], pch = "*", cex = 0.5, col = colors()[i*50])
+}
+
+```
