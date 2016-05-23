@@ -10,11 +10,8 @@ data(Oak_phylo2)
 
 # Map
 plot(wrld, asp = 1, xlim= c(-10,50), ylim=c(40,60))
-
 for (i in 1:length(Oak_phylo2)) {
         points(Oak_phylo2[[i]], pch = "*", cex = 0.5, col = colors()[i*50])
 }
 
 ```
-
-hdafhdfhdshsdnhfd.
