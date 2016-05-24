@@ -82,4 +82,79 @@ presausRSEP <- list()
 for (i in 1:length(Oak_phylo2)){
 xyp <- cbind(Oak_phylo2[[i]], rep(1, nrow(Oak_phylo2[[i]])))
 xya <- cbind(rsep_random[[i]], rep(0, nrow(rsep_random[[i]])))
+
+colnames(xyp) <- c("x", "y", "p")
+colnames(xya) <- colnames(xyp)
+presausRSEP[[i]]<- rbind(xyp, xya)
+ }
+names(presausRSEP) <- names(Oak_phylo2)
+# Modelling
+modirsRSEP <- allModeling(data = presausRSEP, varstack = biostack, k = 10, algorithm = "mars", destdir = getwd(), projection = CRS("+proj=longlat +init=epsg:4326"))
 ```
+
+###STEP 2: SDM performing with pseudo-absences generated into different extents of the unsuitable background
+
+In the second step, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Several functions are involved in this step. Function bgRadio performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 10 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
+
+```r
+ext <- bgRadio(xy = Oak_phylo2, bounding.coords = oak.extension,
+bg.absence = unsuitable.bg$absence, start = 0.166, by = 0.083, unit = "decimal degrees")
+# Plot presences for group H11 and background extents of 20, 120 and 520 km
+plot(ext$H11$km520, col = "green4", pch = "*", asp = 1)
+points(ext$H11$km120, pch = "*")
+points(ext$H11$km20, pch = "*", col = "blue")
+points(Oak_phylo2$H11, col = "red", pch = ".", cex = 1.5)
+```
+
+Function PseudoAbsences creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments prevalence and exclusion.buffer.
+
+####At random (TS method)
+In the example below, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
+
+```r
+pa_random <-PseudoAbsences(xy = Oak_phylo2, bg.grids = ext, exclusion.buffer = 0.083, prevalence = 0.5, kmeans = FALSE)
+# Plot presences/pseudo-absences for group H11 considering the background extent of 120 km
+plot(ext$H11$km120, pch="*", col= "grey", cex=.5, asp=1)
+points(pa_random$H11$km120, col= "red", pch=".", cex=3)
+points(Oak_phylo2$H11, col= "blue", pch=".", cex=3)
+```
+
+####With k-means clustering (TSKM method)
+
+In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
+
+```r
+pa_kmeans <-PseudoAbsences(xy = Oak_phylo2, bg.grids = ext, exclusion.buffer = 0.083, prevalence = 0.5, kmeans = TRUE,
+ varstack = biostack)
+# Plot presences/pseudo-absences for group H11 considering the background extent of 120 km
+plot(ext$H11$km120, pch = "*", col = "grey", cex = .5, asp = 1)
+points(pa_kmeans$H11$km120, col = "red", pch = ".", cex = 3)
+points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 3)
+```
+
+Function bindPresAbs binds presence and absence data for each background extension.
+
+```r
+presausTS <- bindPresAbs(presences = Oak_phylo2, absences = pa_random)
+```
+
+The allModeling function performs the species distribution modelling and the k-fold cross-validation for a set of presence/absence data per species, corresponding to different background extents. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”mars” modelling algorithm.
+
+
+```r
+modirsTS <- allModeling(data = presausTS, varstack = biostack, k = 10, algorithm = "mars", destdir = getwd(), projection = CRS("+proj=longlat +init=epsg:4326"))
+```
+
+
+Named `.Rdata` objects are stored in the specified directory in destdir. Each file is automatically named, indicating the algorithm, background extent, and species/population in this order (if a single species is provided, no name is given for the species). For instance, the file mars bgkm20 hgH11.Rdata stores the R object (a list) containing the SDM results for the MARS algorithm, considering a 20 km background extent and the Oak group H11. In particular, the output list contains the following components: 
+
+(1)allmod: fitted model with all data for training
+(2)auc: AUC statistic in the cross validation
+(3)kappa: kappa statistic in the cross validation, 
+(4)tss: true skill statistic in the cross validation
+(5)mod: fitted model with partitioned data
+(6)p: cross model prediction.
+
+###STEP3: selection of the optimum background extent and corresponding fitted model
+
+
