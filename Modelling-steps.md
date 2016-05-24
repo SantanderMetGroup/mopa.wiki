@@ -56,4 +56,30 @@ for (i in 1:length(Oak_phylo2)){
 }
 ```
  
+##Three-step pseudo-absences generation
 
+In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in the manuscript.
+
+###STEP1: environmental profiling
+
+The first step is the selection of the environmentally unsuitable areas using a presence-only algorithm. In mopa this is done using a support vector machine based algorithm that performs a preliminary binary classification of the study
+region (suitable/unsuitable) using as input the environmental conditions of the presence localities. This is done by function OCSVMprofiling which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
+
+```r
+unsuitable.bg <-OCSVMprofiling(xy = Oak_phylo2, varstack = biostack, bbs.grid = box.grid$bbs.grid)
+# Plot areas predicted as suitable (presence) and unsuitable
+# (absence) for group H11
+plot(unsuitable.bg$absence$H11, pch = "*", asp = 1)
+points(unsuitable.bg$presence$H11, pch = "*", col = "pink2")
+```
+If the RSEP method (as described in Iturbide et al., 2015) is selected for pseudo-absence data generation, only the first step is needed, thus, at this point we can create random pseudo-absences in the unsuitable background and perform SDM. The same functions as in the TS and TSKM methods might be used for this purpose, these are PseudoAbsences and allModeling, which are detailed in the section below (STEP2).
+
+```r
+# Pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer)
+rsep_random <-PseudoAbsences(xy = Oak_phylo2, bg.grids = unsuitable.bg$absence, exclusion.buffer = 0.083, prevalence = 0.5, kmeans = FALSE)
+# Bind presences and absences before modelling
+presausRSEP <- list()
+for (i in 1:length(Oak_phylo2)){
+xyp <- cbind(Oak_phylo2[[i]], rep(1, nrow(Oak_phylo2[[i]])))
+xya <- cbind(rsep_random[[i]], rep(0, nrow(rsep_random[[i]])))
+```
