@@ -25,6 +25,9 @@ data(biostack)
 plot(biostack)
 ```
 
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps2.png)
+
+
 The regularly distributed grid points covering the continental area can be created with functions from the `raster` and `sp` packages as follows:
 
 ```r
@@ -56,7 +59,8 @@ for (i in 1:length(Oak_phylo2)){
      points(Oak_phylo2[[i]], col = colors()[i*50])
 }
 ```
- 
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps3.png)
+
 ##Three-step pseudo-absences generation
 
 In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in the manuscript.
@@ -73,6 +77,8 @@ unsuitable.bg <-OCSVMprofiling(xy = Oak_phylo2, varstack = biostack, bbs.grid = 
 plot(unsuitable.bg$absence$H11, pch = "*", asp = 1)
 points(unsuitable.bg$presence$H11, pch = "*", col = "pink2")
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps4.png)
+
 If the RSEP method (as described in Iturbide et al., 2015) is selected for pseudo-absence data generation, only the first step is needed, thus, at this point we can create random pseudo-absences in the unsuitable background and perform SDM. The same functions as in the TS and TSKM methods might be used for this purpose, these are `PseudoAbsences` and `allModeling`, which are detailed in the section below (STEP2).
 
 ```r
@@ -106,6 +112,7 @@ points(ext$H11$km120, pch = "*")
 points(ext$H11$km20, pch = "*", col = "blue")
 points(Oak_phylo2$H11, col = "red", pch = ".", cex = 1.5)
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps5.png)
 
 Function `PseudoAbsences` creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments `prevalence` and `exclusion.buffer`.
 
@@ -119,6 +126,7 @@ plot(ext$H11$km120, pch="*", col= "grey", cex=.5, asp=1)
 points(pa_random$H11$km120, col= "red", pch=".", cex=3)
 points(Oak_phylo2$H11, col= "blue", pch=".", cex=3)
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps6.png)
 
 #####With k-means clustering (TSKM method)
 
@@ -132,6 +140,7 @@ plot(ext$H11$km120, pch = "*", col = "grey", cex = .5, asp = 1)
 points(pa_kmeans$H11$km120, col = "red", pch = ".", cex = 3)
 points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 3)
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps7.png)
 
 Function `bindPresAbs` binds presence and absence data for each background extension.
 
@@ -177,6 +186,7 @@ levelplot(auc_mars, aspect = 5,
           ylab = "Background extent (km)",
           main = "AUC")
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps8.png)
 
 Model fitting is done by function `indextent`, that internally uses the `nls` function of R package `stats`. An index of the threshold extents is obtained. A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is also returned if
 argument `diagrams` is set to `TRUE`.
@@ -188,6 +198,7 @@ ind
 ##km380   km190
 ##37      18
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps9.png)
 
 The `ind` object in the example above gives the index to extract the best model components and associated data, by means of function `loadDefinitiveModel`.
 
@@ -209,6 +220,10 @@ spp <- SpatialPixelsDataFrame(box.grid$bbs.grid$H11, as.data.frame(p))
 ras <- raster(spp)
 plot(ras)
 ```
+
+![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps10.png)
+
+
 We can combine functions in mopa to apply alternative methods of pseudo-absence data generation. Functions performing each step in RSEP, TS and TSKM are indicated in the conceptual diagram of the manuscript (Fig. 2). Functions involved in the TS and TSKM methods are:
 
 `boundingCoords + delimit + OCSVMprofiling + bgRadio + pseudoAbsences + bindPresAbs + allModeling + loadTestValues + indextent + loadDefinitiveModel,`
