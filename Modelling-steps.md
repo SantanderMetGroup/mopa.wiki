@@ -108,7 +108,7 @@ points(Oak_phylo2$H11, col = "red", pch = ".", cex = 1.5)
 
 Function PseudoAbsences creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments prevalence and exclusion.buffer.
 
-####At random (TS method)
+#####At random (TS method)
 In the example below, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
 ```r
@@ -119,7 +119,7 @@ points(pa_random$H11$km120, col= "red", pch=".", cex=3)
 points(Oak_phylo2$H11, col= "blue", pch=".", cex=3)
 ```
 
-####With k-means clustering (TSKM method)
+#####With k-means clustering (TSKM method)
 
 In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
@@ -156,5 +156,77 @@ Named `.Rdata` objects are stored in the specified directory in destdir. Each fi
 (6)p: cross model prediction.
 
 ###STEP3: selection of the optimum background extent and corresponding fitted model
+
+
+In the third step, AUCs obtained and corresponding extents are fitted to a Michaelis-Menten model to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the definitive to predict suitability probabilities in the study area.
+
+We next indicate how to plot the results of the optimal spatial extent selection using the lattice package. First we load the data generated with the allModeling function and extract the corresponding AUC values. Function loadTestValues loads and stores AUC data in a matrix:
+
+```r
+auc_mars <-loadTestValues(data = presausTS, test = "auc", algorithm = "mars")
+library(lattice)
+levelplot(auc_mars, aspect = 5, 
+          scales = list(y = list(cex = 0.8, at = c(1, 49, ncol(auc_mars)), 
+          labels = c(colnames(auc_mars)[1], 
+          colnames(auc_mars)[49], 
+          colnames(auc_mars)[ncol(auc_mars)]))), 
+          at = seq(0.6, 1, 0.01), 
+          col.regions = bpy.colors,
+          xlab = "Haplogroups", 
+          ylab = "Background extent (km)",
+          main = "AUC")
+```
+
+Model fitting is done by function indextent, that internally uses the nls function of R package stats. An index of the threshold extents is obtained. A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is also returned if
+argument diagrams is set to TRUE.
+
+```r
+ind <- indextent(testmat = auc_mars, diagrams = TRUE)
+ind
+
+##km380   km190
+##37      18
+```
+
+The ind object in the example above gives the index to extract the best model components and associated data, by means of function loadDefinitiveModel.
+
+```r
+def <-loadDefinitiveModel(data = presausTS, extents = ind, slot = "allmod", algorithm = "mars")
+```
+Once the optimal SDMs are chosen, we can generate the resulting suitability maps. In the example below we use function biomat for preparing a matrix with the variables for prediction in the study area. Then, the predictions are
+converted to a raster format with functions SpatialPixelsDataFrame (from the sp package) and raster (from the raster package).
+
+```r
+# Suitability map for the Oak group H11
+# Function ✬biomat✬ prepares matrix with variables for projection
+projectionland <- biomat(cbind(box.grid$bbs.grid$H11, rep(1, nrow(box.grid$bbs.grid$H11))), biostack)
+# Prediction
+p <- predict(def$H11, projectionland[ ,-1])
+p[which(p < 0)] <- 0
+p[which(p > 1)] <- 1
+# Convert prediction to a raster object
+spp <- SpatialPixelsDataFrame(box.grid$bbs.grid$H11, as.data.frame(p))
+ras <- raster(spp)
+plot(ras)
+```
+We can combine functions in mopa to apply alternative methods of pseudo-absence data generation. Functions performing each step in RSEP, TS and TSKM are indicated in the conceptual diagram of the manuscript (Fig. 2). Functions involved in the TS and TSKM methods are:
+
+`boundingCoords + delimit + OCSVMprofiling + bgRadio + pseudoAbsences + bindPresAbs + allModeling + loadTestValues + indextent + loadDefinitiveModel,`
+
+while the RSEP method only applies the first step of the Three-step methods, being the involved functions:
+
+`boundingCoords + delimit + OCSVMprofiling + pseudoAbsences + allModeling.`
+
+If we want to establish a threshold distance of the background but are not interested in doing an environmental profiling of the background in the previous step, we can combine functions this way:
+
+`boundingCoords + delimit + bgRadio + pseudoAbsences + bindPresAbs + allModeling + loadTestValues + indextent + loadDefinitiveModel.`
+
+
+
+##References
+
+Iturbide, M., Bedia, J., Herrera, S., del Hierro, O., Pinto, M., Guti ́errez, J.M., 2015. A framework for species distribution modelling with improved pseudo-absence generation. Ecological Modelling DOI:10.1016/j.ecolmodel.2015.05.018.
+
+Petit, R. J., Csaikl, U. M., Bord ́acs, S., Burg, K., Coart, E., Cottrell,J., van Dam, B., Deans, J. D., Dumolin Lap ́egue, S., Fineschi, S., Finkeldey, R., Gillies, A., Glaz, I., Goicoechea, P. G., Jensen,J. S., Konig, A. O., Lowe, A. J., Madsen, S. F., Mátyás, G., Munro, R. C., Olalde, M., Pemonge, M.H., Popescu, F., Slade, D., Tabbener, H., Taurchini, D., de Vries, S. G. M., Ziegenhagen, B., Kremer, A., 2002b. Chloroplast DNA variation in european white oaks: Phylogeography and patterns of diversity based on data from over 2600 populations. Forest Ecology and Management 156 (1-3), 5-26.
 
 
