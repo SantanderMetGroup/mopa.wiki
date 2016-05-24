@@ -106,7 +106,7 @@ points(ext$H11$km20, pch = "*", col = "blue")
 points(Oak_phylo2$H11, col = "red", pch = ".", cex = 1.5)
 ```
 
-Function `PseudoAbsences` creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments prevalence and exclusion.buffer.
+Function `PseudoAbsences` creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments `prevalence` and `exclusion.buffer`.
 
 #####At random (TS method)
 In the example below, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
@@ -132,13 +132,13 @@ points(pa_kmeans$H11$km120, col = "red", pch = ".", cex = 3)
 points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 3)
 ```
 
-Function bindPresAbs binds presence and absence data for each background extension.
+Function `bindPresAbs` binds presence and absence data for each background extension.
 
 ```r
 presausTS <- bindPresAbs(presences = Oak_phylo2, absences = pa_random)
 ```
 
-The allModeling function performs the species distribution modelling and the k-fold cross-validation for a set of presence/absence data per species, corresponding to different background extents. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”mars” modelling algorithm.
+The `allModeling` function performs the species distribution modelling and the k-fold cross-validation for a set of presence/absence data per species, corresponding to different background extents. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”mars” modelling algorithm.
 
 
 ```r
@@ -146,7 +146,7 @@ modirsTS <- allModeling(data = presausTS, varstack = biostack, k = 10, algorithm
 ```
 
 
-Named `.Rdata` objects are stored in the specified directory in destdir. Each file is automatically named, indicating the algorithm, background extent, and species/population in this order (if a single species is provided, no name is given for the species). For instance, the file mars bgkm20 hgH11.Rdata stores the R object (a list) containing the SDM results for the MARS algorithm, considering a 20 km background extent and the Oak group H11. In particular, the output list contains the following components: 
+Named `.Rdata` objects are stored in the specified directory in `destdir`. Each file is automatically named, indicating the algorithm, background extent, and species/population in this order (if a single species is provided, no name is given for the species). For instance, the file mars_bgkm20_hgH11.Rdata stores the R object (a list) containing the SDM results for the MARS algorithm, considering a 20 km background extent and the Oak group H11. In particular, the output list contains the following components: 
 
 (1)allmod: fitted model with all data for training
 (2)auc: AUC statistic in the cross validation
@@ -160,7 +160,7 @@ Named `.Rdata` objects are stored in the specified directory in destdir. Each fi
 
 In the third step, AUCs obtained and corresponding extents are fitted to a Michaelis-Menten model to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the definitive to predict suitability probabilities in the study area.
 
-We next indicate how to plot the results of the optimal spatial extent selection using the lattice package. First we load the data generated with the allModeling function and extract the corresponding AUC values. Function loadTestValues loads and stores AUC data in a matrix:
+We next indicate how to plot the results of the optimal spatial extent selection using the lattice package. First we load the data generated with the `allModeling` function and extract the corresponding AUC values. Function `loadTestValues` loads and stores AUC data in a matrix:
 
 ```r
 auc_mars <-loadTestValues(data = presausTS, test = "auc", algorithm = "mars")
@@ -177,8 +177,8 @@ levelplot(auc_mars, aspect = 5,
           main = "AUC")
 ```
 
-Model fitting is done by function indextent, that internally uses the nls function of R package stats. An index of the threshold extents is obtained. A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is also returned if
-argument diagrams is set to TRUE.
+Model fitting is done by function `indextent`, that internally uses the `nls` function of R package `stats`. An index of the threshold extents is obtained. A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is also returned if
+argument `diagrams` is set to `TRUE`.
 
 ```r
 ind <- indextent(testmat = auc_mars, diagrams = TRUE)
@@ -188,13 +188,12 @@ ind
 ##37      18
 ```
 
-The ind object in the example above gives the index to extract the best model components and associated data, by means of function loadDefinitiveModel.
+The `ind` object in the example above gives the index to extract the best model components and associated data, by means of function `loadDefinitiveModel`.
 
 ```r
 def <-loadDefinitiveModel(data = presausTS, extents = ind, slot = "allmod", algorithm = "mars")
 ```
-Once the optimal SDMs are chosen, we can generate the resulting suitability maps. In the example below we use function biomat for preparing a matrix with the variables for prediction in the study area. Then, the predictions are
-converted to a raster format with functions SpatialPixelsDataFrame (from the sp package) and raster (from the raster package).
+Once the optimal SDMs are chosen, we can generate the resulting suitability maps. In the example below we use function `biomat` for preparing a matrix with the variables for prediction in the study area. Then, the predictions are converted to a raster format with functions `SpatialPixelsDataFrame` (from the sp package) and raster (from the raster package).
 
 ```r
 # Suitability map for the Oak group H11
