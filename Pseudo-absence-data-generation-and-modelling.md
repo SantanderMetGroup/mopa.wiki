@@ -5,11 +5,11 @@
 
 
 
-##Three-step pseudo-absences generation
+###Three-step pseudo-absences generation
 
 In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in the manuscript.
 
-###STEP1: environmental profiling
+####STEP1: environmental profiling
 
 The first step is the selection of the environmentally unsuitable areas using a presence-only algorithm. In mopa this is done using a support vector machine based algorithm that performs a preliminary binary classification of the study
 region (suitable/unsuitable) using as input the environmental conditions of the presence localities. This is done by function `OCSVMprofiling` which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
@@ -43,7 +43,7 @@ names(presausRSEP) <- names(Oak_phylo2)
 modirsRSEP <- allModeling(data = presausRSEP, varstack = biostack, k = 10, algorithm = "mars", destdir = getwd(), projection = CRS("+proj=longlat +init=epsg:4326"))
 ```
 
-###STEP 2: SDM performing with pseudo-absences generated into different extents of the unsuitable background
+####STEP 2: SDM performing with pseudo-absences generated into different extents of the unsuitable background
 
 In the second step, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Several functions are involved in this step. Function `bgRadio` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 10 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
 
@@ -60,7 +60,7 @@ points(Oak_phylo2$H11, col = "red", pch = ".", cex = 1.5)
 
 Function `PseudoAbsences` creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments `prevalence` and `exclusion.buffer`.
 
-#####At random (TS method)
+######At random (TS method)
 In the example below, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
 ```r
@@ -72,7 +72,7 @@ points(Oak_phylo2$H11, col= "blue", pch=".", cex=3)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps6.png)
 
-#####With k-means clustering (TSKM method)
+######With k-means clustering (TSKM method)
 
 In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
@@ -109,7 +109,7 @@ Named `.Rdata` objects are stored in the specified directory in `destdir`. Each 
 (5)mod: fitted model with partitioned data
 (6)p: cross model prediction.
 
-###STEP3: selection of the optimum background extent and corresponding fitted model
+####STEP3: selection of the optimum background extent and corresponding fitted model
 
 
 In the third step, AUCs obtained and corresponding extents are fitted to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the definitive to predict suitability probabilities in the study area.
