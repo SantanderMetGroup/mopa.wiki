@@ -117,7 +117,7 @@ In the third step, AUCs obtained and corresponding extents are fitted to three n
 We next indicate how to plot the results of the optimal spatial extent selection using the lattice package. First we load the data generated with the `allModeling` function and extract the corresponding AUC values. Function `loadTestValues` loads and stores AUC data in a matrix:
 
 ```r
-auc_mars <-loadTestValues(data = presausTS, test = "auc", algorithm = "mars")
+auc_mars <- loadTestValues(models = modirsTS, test = "auc")
 library(lattice)
 levelplot(auc_mars, aspect = 5, 
           scales = list(y = list(cex = 0.8, at = c(1, 49, ncol(auc_mars)), 
@@ -147,7 +147,7 @@ ind
 The `ind` object in the example above gives the index to extract the best model components and associated data, by means of function `loadDefinitiveModel`.
 
 ```r
-def <-loadDefinitiveModel(data = presausTS, extents = ind, slot = "allmod", algorithm = "mars")
+def <- loadDefinitiveModel(ind, slot = "allmod")
 ```
 Once the optimal SDMs are chosen, we can generate the resulting suitability maps. In the example below we use function `biomat` for preparing a matrix with the variables for prediction in the study area. Then, the predictions are converted to a raster format with functions `SpatialPixelsDataFrame` (from the sp package) and raster (from the raster package).
 
