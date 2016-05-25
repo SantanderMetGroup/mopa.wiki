@@ -68,7 +68,7 @@ oak.extension <- boundingCoords(xy = Oak_phylo2)
 ```
 
 ```r
-box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid, names = names(Oak_phylo2))
+box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid)
 # Plot presences and bounding boxes
 plot(box.grid$bbs, asp = 1)
 for (i in 1:length(Oak_phylo2)){
@@ -83,7 +83,7 @@ Alternatively, if we prefer to use the whole study area in the modelling phase, 
 
 
 ```r
-oak.extension <- boundingCoords(xy = list(coordinates(sp_grid_europe)))
+oak.extension <- boundingCoords(xy =  coordinates(sp_grid_europe))
 ```
 ```r
 box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid_europe, names = "europe")
