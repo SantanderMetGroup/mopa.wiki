@@ -19,3 +19,11 @@ explicitly indicated.
 1. Modelling
  1. [Data pre-processing](https://github.com/SantanderMetGroup/mopa/wiki/Data preprocessing)
  2. [Pseudo absence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudo absence data generation)
+
+
+
+##References
+
+Iturbide, M., Bedia, J., Herrera, S., del Hierro, O., Pinto, M., Guti ́errez, J.M., 2015. A framework for species distribution modelling with improved pseudo-absence generation. Ecological Modelling DOI:10.1016/j.ecolmodel.2015.05.018.
+
+Petit, R. J., Csaikl, U. M., Bord ́acs, S., Burg, K., Coart, E., Cottrell,J., van Dam, B., Deans, J. D., Dumolin Lap ́egue, S., Fineschi, S., Finkeldey, R., Gillies, A., Glaz, I., Goicoechea, P. G., Jensen,J. S., Konig, A. O., Lowe, A. J., Madsen, S. F., Mátyás, G., Munro, R. C., Olalde, M., Pemonge, M.H., Popescu, F., Slade, D., Tabbener, H., Taurchini, D., de Vries, S. G. M., Ziegenhagen, B., Kremer, A., 2002b. Chloroplast DNA variation in european white oaks: Phylogeography and patterns of diversity based on data from over 2600 populations. Forest Ecology and Management 156 (1-3), 5-26.
