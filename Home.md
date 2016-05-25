@@ -16,4 +16,4 @@ explicitly indicated.
 ---
 
 0. [Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
-1. [Modelling steps] (https://github.com/SantanderMetGroup/mopa/wiki/Modelling steps)
+1. [Data pre-processing] (https://github.com/SantanderMetGroup/mopa/wiki/Data pre-processing)
