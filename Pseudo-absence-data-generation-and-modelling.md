@@ -104,7 +104,7 @@ Named `.Rdata` objects are stored in the specified directory in `destdir`. Each 
 
 (1)allmod: fitted model with all data for training
 (2)auc: AUC statistic in the cross validation
-(3)kappa: kappa statistic in the cross validation, 
+(3)kappa: kappa statistic in the cross validation 
 (4)tss: true skill statistic in the cross validation
 (5)mod: fitted model with partitioned data
 (6)p: cross model prediction.
@@ -112,7 +112,7 @@ Named `.Rdata` objects are stored in the specified directory in `destdir`. Each 
 ###STEP3: selection of the optimum background extent and corresponding fitted model
 
 
-In the third step, AUCs obtained and corresponding extents are fitted to a Michaelis-Menten model to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the definitive to predict suitability probabilities in the study area.
+In the third step, AUCs obtained and corresponding extents are fitted to three non linear models (Michaelis-Menten exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the definitive to predict suitability probabilities in the study area.
 
 We next indicate how to plot the results of the optimal spatial extent selection using the lattice package. First we load the data generated with the `allModeling` function and extract the corresponding AUC values. Function `loadTestValues` loads and stores AUC data in a matrix:
 
