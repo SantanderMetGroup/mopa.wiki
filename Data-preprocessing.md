@@ -35,24 +35,32 @@ The regularly distributed grid points covering the continental area can be creat
 ac <- xyFromCell(biostack[[1]], 1:ncell(biostack[[1]]))
 ex <- extract(biostack[[1]], ac)
 # Convert to a Spatial object and define projection
-sp_grid <- SpatialPoints(ac[-which(is.na(ex)), ])
-projection(sp_grid) <- CRS("+proj=longlat +init=epsg:4326")
+sp_grid_world <- SpatialPoints(ac[-which(is.na(ex)), ])
+projection(sp_grid_world) <- CRS("+proj=longlat +init=epsg:4326")
 ```
-For ease of use, the previous steps can be skipped, as the `sp_grid` object is already included in the `mopa` package, covering the whole world at 10 km resolution.
+For ease of use, the previous steps can be skipped, as the `sp_grid_world` object is already included in the `mopa` package, covering the whole world at 10 km resolution.
 
 ```r
-data(sp_grid)
+data(sp_grid_world)
+```
+There is another `SpatialPoints` object available, this is `sp_grid_europe`, and covers Europe at 30km resolution.
+
+```r
+data(sp_grid_europe)
 ```
 
-Function `boundingCoords` creates a matrix of bounding coordinates around the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
+Function `boundingCoords` creates a matrix of bounding coordinates around a set of localities. 
 
 Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points. A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
 
 ##Bounded study area around presences
 
+If we want to bound the modelling area to the species distribution domain, the object to be passed to function `boundingCoords` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
+
 ```r
 oak.extension <- boundingCoords(xy = Oak_phylo2)
 ```
+
 ```r
 box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid, names = names(Oak_phylo2))
 # Plot presences and bounding boxes
@@ -65,12 +73,14 @@ for (i in 1:length(Oak_phylo2)){
 
 ##Considering the whole study area
 
+Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` is the grid covering our study area, e.g. object `sp_grid_europe`. 
+
 
 ```r
-oak.extension <- boundingCoords(xy = )
+oak.extension <- boundingCoords(xy = list(coordinates(sp_grid_europe)))
 ```
 ```r
-box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid, names = names(Oak_phylo2))
+box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid_europe, names = "europe")
 # Plot presences and bounding boxes
 plot(box.grid$bbs, asp = 1)
 for (i in 1:length(Oak_phylo2)){
