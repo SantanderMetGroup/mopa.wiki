@@ -1,4 +1,4 @@
-##Available data in mopa
+###Available data in mopa
 
 In Iturbide et al., 2015, we indicate the adequacy of using different ecotypes for modelling species distributions. Thus, functions in the mopa package are intended to deal with more than one group of presences simultaneously. In this
 example, we use a `list` of 2 different Oak haplotypes (H11 and H5, see Table 1 in the manuscript), but the same steps may be followed in a joint analysis of multiple species. Of course, the most typical case (i.e., dealing with with a single group of species) can be also easily accomplished by providing a `data.frame`. The data set of species in this example is `Oak_phylo2` and is provided with the `mopa` package. This is a modified subset of the Quercus sp Europe Petit 2002 database (Petit et al., 2002b), which is available in the Georeferenced Database of Genetic Diversity or (GD)2 . To aid in map representation, a dataset called `wrld` containing a World map is also included in the package.
@@ -48,12 +48,13 @@ There is another `SpatialPoints` object available, this is `sp_grid_europe`, and
 ```r
 data(sp_grid_europe)
 ```
+###Delimit the study area (modelling background)
 
 Function `boundingCoords` creates a matrix of bounding coordinates around a set of localities. 
 
-Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points. A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
+Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points (e.g. sp_grid_world). A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
 
-##Bounded study area around presences
+####Bounded study area around presences
 
 If we want to bound the modelling area to the species distribution domain, the object to be passed to function `boundingCoords` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
 
@@ -71,9 +72,9 @@ for (i in 1:length(Oak_phylo2)){
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/datapreprocessing3.png)
 
-##Considering the whole study area
+####Considering the whole study area
 
-Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` is the grid covering our study area, e.g. object `sp_grid_europe`. 
+Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` are the coordinates of the background grid covering our study area, e.g. object `sp_grid_europe`. 
 
 
 ```r
