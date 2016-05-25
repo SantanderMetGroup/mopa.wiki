@@ -16,4 +16,6 @@ explicitly indicated.
 ---
 
 0. [Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
-1. [Data pre-processing] (https://github.com/SantanderMetGroup/mopa/wiki/Data pre-processing)
+1. [Modelling]
+ 1. [Data pre-processing](https://github.com/SantanderMetGroup/mopa/wiki/Data preprocessing)
+ 2. [Pseudo absence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudo absence data generation)
