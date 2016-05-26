@@ -7,7 +7,7 @@
 
 ###Three-step pseudo-absences generation
 
-In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in the manuscript.
+In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in Iturbide et al., 2015.
 
 ####STEP1: environmental profiling
 
