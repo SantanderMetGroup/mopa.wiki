@@ -4,6 +4,7 @@ This is a tutorial containing a full worked example of species distribution mode
 
 ---
 NOTE: Most functions presented are implemented in mopa. In the few cases in which functions from other packages are used, the package name is always explicitly indicated.
+
 ---
 
 0. [Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
