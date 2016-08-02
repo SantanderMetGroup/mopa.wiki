@@ -149,7 +149,7 @@ The `ind` object in the example above gives the index to extract the best model 
 ```r
 def <- loadDefinitiveModel(ind, slot = "allmod")
 ```
-Once the optimal SDMs are chosen, we can generate the resulting suitability maps. In the example below we use function `biomat` for preparing a matrix with the variables for prediction in the study area. Then, the predictions are converted to a raster format with functions `SpatialPixelsDataFrame` (from the sp package) and raster (from the raster package).
+Once the optimal SDMs are chosen, we can generate the resulting suitability maps. In the example below we use function `biomat` for preparing a matrix with the variables for prediction in the study area. Then, the predictions are converted to a raster format with functions `SpatialPixelsDataFrame` (from the sp package) and `raster` (from the raster package).
 
 ```r
 # Suitability map for the Oak group H11
