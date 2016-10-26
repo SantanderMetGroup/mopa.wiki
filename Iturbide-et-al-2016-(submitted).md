@@ -49,27 +49,24 @@ sapply(1:10, function(x){dir.create(dirs[x])})
 
 ```r
 for(i in 1:10){
-  modirs <- allModeling(data = presaus.TS[[i]], varstack = biostack,
+  modirs1 <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "mars", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
-}
 
-for(i in 1:10){
-  modirs <- allModeling(data = presaus.TS[[i]], varstack = biostack,
+  modirs2 <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "glm", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
-}
 
-for(i in 1:10){
-  modirs <- allModeling(data = presaus.TS[[i]], varstack = biostack,
+  modirs3 <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "maxent", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
+
 }
 ```
 
@@ -104,3 +101,51 @@ for(i in 1:10){
   ind.maxent.TS[[i]] <- indextent(testmat = auc_maxent_TS[[i]], diagrams = TRUE)
 }
 ```
+
+#RS method
+
+```r
+bg.rs <- lapply(seq(along = bg), function(x){list("bg" = bg[[x]])})
+names(bg.rs) <- names(bg)
+
+```
+
+
+
+```r
+pa_RS <-list()
+for (i in 1:10){
+  pa_RS[[i]] <-PseudoAbsences(xy = Oak_phylo2, bg.grids = bg.rs,
+                              exclusion.buffer = 0.249,
+                              prevalence = 0.5, kmeans = FALSE)
+}
+```
+
+
+
+```r
+dirs.rs <- paste("mydirectory/modRS/round",1:10, sep="")
+sapply(1:10, function(x){dir.create(dirs.rs[x])})
+
+for(i in 1:10){
+  modirs <- allModeling(data = presaus.RS[[i]], varstack = biostack,
+                        
+                        k = 10, algorithm = "mars", destdir = dirs.rs[i],
+                        
+                        projection = CRS("+proj=longlat +init=epsg:4326"))
+  
+  modirs <- allModeling(data = presaus.RS[[i]], varstack = biostack,
+                        
+                        k = 10, algorithm = "glm", destdir = dirs.rs[i],
+                        
+                        projection = CRS("+proj=longlat +init=epsg:4326"))
+  
+  modirs <- allModeling(data = presaus.RS[[i]], varstack = biostack,
+                        
+                        k = 10, algorithm = "maxent", destdir = dirs.rs[i],
+                        
+                        projection = CRS("+proj=longlat +init=epsg:4326"))
+  
+}
+```
+
