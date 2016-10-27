@@ -1,3 +1,4 @@
+In this tutorial we are using the same data used in other sections of the wiki, which is available with the `mopa` package and is of public domain. Despite not being the same data used for the experiment described in the manuscript, the methodological procedure is the same.
 
 data(Oak_phylo2)
 data(biostack)
@@ -49,24 +50,23 @@ sapply(1:10, function(x){dir.create(dirs[x])})
 
 ```r
 for(i in 1:10){
-  modirs1 <- allModeling(data = presaus.TS[[i]], varstack = biostack,
+  modglmTS <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "mars", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
 
-  modirs2 <- allModeling(data = presaus.TS[[i]], varstack = biostack,
+  modglmTS <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "glm", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
 
-  modirs3 <- allModeling(data = presaus.TS[[i]], varstack = biostack,
+  modmxntTS <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "maxent", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
-
 }
 ```
 
@@ -78,12 +78,9 @@ auc_glm_TS <- list()
 auc_maxent_TS <- list()
 
 for(i in 1:10){
-  auc_mars_TS[[i]] <-loadTestValues(data = presaus.TS[[i]], test = "auc",sourcedir = dirs[i],
-                                    algorithm = "mars")
-  auc_glm_TS[[i]] <-loadTestValues(data = presaus.TS[[i]], test = "auc",sourcedir = dirs[i],
-                                   algorithm = "glm")
-  auc_maxent_TS[[i]] <-loadTestValues(data = presaus.TS[[i]], test = "auc", sourcedir = dirs[i],
-                                      algorithm = "maxent")
+  auc_mars_TS[[i]] <-loadTestValues(models = presaus.TS[[i]], test = "auc",sourcedir = dirs[i])
+  auc_glm_TS[[i]] <-loadTestValues(models = presaus.TS[[i]], test = "auc",sourcedir = dirs[i])
+  auc_maxent_TS[[i]] <-loadTestValues(models = modmxntTS, test = "auc", sourcedir = dirs[i])
   
 }
 ```
