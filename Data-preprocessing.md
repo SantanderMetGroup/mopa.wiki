@@ -83,7 +83,7 @@ Alternatively, if we prefer to use the whole study area in the modelling phase, 
 
 
 ```r
-oak.extension <- boundingCoords(xy =  coordinates(sp_grid_europe))
+oak.extension <- boundingCoords(xy =  rep(list(coordinates(sp_grid_europe)), length(Oak_phylo2)))
 ```
 ```r
 box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid_europe, names = "europe")
