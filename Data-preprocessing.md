@@ -68,7 +68,7 @@ oak.extension <- boundingCoords(xy = Oak_phylo2)
 ```
 
 ```r
-box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid)
+box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid_europe)
 # Plot presences and bounding boxes
 plot(box.grid$bbs, asp = 1)
 for (i in 1:length(Oak_phylo2)){
