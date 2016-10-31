@@ -30,10 +30,10 @@ unsuitable.bg <-OCSVMprofiling(xy = presences,
                                bbs.grid = bg)
 
 #step2
-ext <- bgRadio(xy = Oak_phylo2, bounding.coords = bc,
-                     bg.absence = unsuitable.bg$absence,
-                     start = 0.249, by = 0.249,
-                     unit = "decimal degrees")
+ext <- bgRadio(xy = presences, bounding.coords = c(-10, 35, 30, 70),
+               bg.absence = unsuitable.bg$absence,
+               start = 0.083, by = 0.083,
+               unit = "decimal degrees")
 ```
 
 ```r
@@ -62,12 +62,6 @@ for(i in 1:10){
   modglmTS <- allModeling(data = presaus.TS[[i]], varstack = biostack,
                         
                         k = 10, algorithm = "glm", destdir = dirs[i],
-                        
-                        projection = CRS("+proj=longlat +init=epsg:4326"))
-
-  modmxntTS <- allModeling(data = presaus.TS[[i]], varstack = biostack,
-                        
-                        k = 10, algorithm = "maxent", destdir = dirs[i],
                         
                         projection = CRS("+proj=longlat +init=epsg:4326"))
 }
