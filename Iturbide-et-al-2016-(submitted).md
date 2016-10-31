@@ -1,7 +1,11 @@
 In this tutorial we are using the same data used in other sections of the wiki, which is available with the `mopa` package and is of public domain. Despite not being the same data used for the experiment described in the manuscript, the methodological procedure is the same.
 
+```r
 data(Oak_phylo2)
+presences <- Oak_phylo2$H11
 data(biostack)
+```
+
 ```r
 # Extract raster values at grid coordinates
 ac <- xyFromCell(biostack$bio13, 1:ncell(biostack$bio13))
@@ -13,8 +17,7 @@ projection(sp_grid_world) <- CRS("+proj=longlat +init=epsg:4326")
 ```
 
 ```r
-bc <- rep(list(c(-10, 35, 30, 70)), times = length(Oak_phylo2))
-del <- delimit(bounding.coords = bc, grid = sp_grid_world , names = names(Oak_phylo2))
+del <- delimit(bounding.coords = c(-10, 35, 30, 70), grid = sp_grid_world)
 bg <- del$bbs.grid
 ```
 
@@ -22,9 +25,9 @@ bg <- del$bbs.grid
 
 ```r
 #step1
-unsuitable.bg <-OCSVMprofiling(xy = Oak_phylo2,
-                                     varstack = biostack,
-                                     bbs.grid = bg)
+unsuitable.bg <-OCSVMprofiling(xy = presences,
+                               varstack = biostack,
+                               bbs.grid = bg)
 
 #step2
 ext <- bgRadio(xy = Oak_phylo2, bounding.coords = bc,
