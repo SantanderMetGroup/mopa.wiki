@@ -223,7 +223,7 @@ levelplot(ov.mars.H11)
 ```r
 ind <- which(ov.mars.H11 == min(ov.mars.H11, na.rm = T), arr.ind = T)
 extremes <- stack(list(prob.mars[[ind[1]]]$H11, prob.mars[[ind[2]]]$H11))
-spplot(extremes)
+spplot(extremes, strip = F)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/extremes_mars.png)
 
@@ -232,7 +232,7 @@ spplot(extremes)
 ov.glm.H11 <- nicheOver(stack = glm.H11, metric = "D")
 ind <- which(ov.glm.H11 == min(ov.glm.H11, na.rm = T), arr.ind = T)
 extremes <- stack(list(prob.glm[[ind[1]]]$H11, prob.glm[[ind[2]]]$H11))
-spplot(extremes)
+spplot(extremes, strip = F)
 ```
 
 ![](http://meteo.unican.es/work/mopa/wiki/figs/extremes_glm.png)
