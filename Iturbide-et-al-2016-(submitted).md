@@ -225,7 +225,7 @@ ind <- which(ov.mars.H11 == min(ov.mars.H11, na.rm = T), arr.ind = T)
 extremes <- stack(list(prob.mars[[ind[1]]]$H11, prob.mars[[ind[2]]]$H11))
 spplot(extremes, strip = F)
 ```
-![](http://meteo.unican.es/work/mopa/wiki/figs/extremes_mars.png)
+![center](http://meteo.unican.es/work/mopa/wiki/figs/extremes_mars.png)
 
 
 ```r
