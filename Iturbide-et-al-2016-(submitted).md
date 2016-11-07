@@ -1,4 +1,4 @@
-In this tutorial we are using the same presence data used in other sections of this wiki, this is distributions of  phylogenies H11 and H5 in Europe. Regarding climatic variables, a subset of the data used in the manuscript is used  (E-OBS for the baseline data and the regional climate projection SMHI_ECHAM5 for the 2071-2100 period). This worked example is fully reproducible, as the data is available with the `mopa` package. 
+In this tutorial we are using the same presence data used in other sections of this wiki, this is distributions of  phylogenies H11 and H5 in Europe. Regarding climatic variables, a subset of the data used in the manuscript is used  (E-OBS for the baseline data and the regional climate projections from SMHI_ECHAM5). This worked example is fully reproducible, as the data is available with the `mopa` package. 
 
 
 
