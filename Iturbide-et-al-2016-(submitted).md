@@ -5,7 +5,7 @@ data(Oak_phylo2)
 presences <- Oak_phylo2
 data(biostackENSEMBLES)
 ```
-Object `biostackENSEMBLES` is a list with two RasterStacks (see section [2.1. Data preprocessing](https://github.com/SantanderMetGroup/mopa/wiki/Data%20preprocessing)), the first contains variables for the reference period ($baseline) and the second for the future period 2071-2100 ($future_71_100_SMHI_ECHAM5). 
+Object `biostackENSEMBLES` is a list with two RasterStacks (see section [2.1. Data preprocessing](https://github.com/SantanderMetGroup/mopa/wiki/Data%20preprocessing)), the first contains variables for the reference period (`$baseline`) and the second for the future period 2071-2100 (`$future_71_100_SMHI_ECHAM5`). 
 
 ```r
 spplot(biostackENSEMBLES$baseline)
