@@ -42,7 +42,7 @@ bc
 ##[1] -23.28691  75.00081  25.49938  71.51928
 ```
 
-
+```r
 del <- delimit(bounding.coords = bc, grid = sp_grid)
 ```
 
