@@ -15,7 +15,7 @@ The spatial sampling background is given by the environmental data used for mode
 ```r
 sp_grid <- background(biostackENSEMBLES$baseline$bio2)
 ```
-In case we want to delimit the background to a smaller area (i.e. the bounding coordinates of the presence data distribution), function `delimit` can be applied, which returns polygon/s data of the spatial delimitation for each phylogeny and also the corresponging coordinates in a matrix or matrixes (del$bbs.grid in the following example).
+In case we want to delimit the background to a smaller area (i.e. the bounding coordinates of the presence data distribution), function `delimit` can be applied, which returns polygon/s data of the spatial delimitation for each phylogeny and also the corresponging coordinates in a matrix or matrixes (del$bbs.grid in the following example). Bounding coordinates can be specified by hand, or by using function `boundingCoords`. 
 ```r
 bc <- boundingCoords(presences)
 bc
@@ -24,9 +24,7 @@ bc
 
 ##$H5
 ##[1]  3.42 31.00 37.67 60.99
-```
 
-```r
 del <- delimit(bounding.coords = bc, grid = sp_grid)
 str(del$bbs.grid)
 ```
