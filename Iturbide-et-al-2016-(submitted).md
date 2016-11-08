@@ -1,41 +1,65 @@
-In this tutorial we are using the same presence data used in other sections of this wiki, this is distributions of  _Quercus robur_ phylogenies H11 and H5 in Europe. Regarding climatic variables, a subset of the data used in the manuscript is used  (E-OBS for the baseline data and the regional climate projections from SMHI_ECHAM5). This worked example is fully reproducible, as the data is available with the `mopa` package. 
-
-
+In this tutorial we are using the same presence data used in other sections of this wiki, this is distributions of  _Quercus robur_ phylogenies H11 and H5 in Europe (object `Oak_phylo2`). Regarding climatic variables, we are using object `biostackENSEMBLES`, containing a subset of the data used in the manuscript (E-OBS observational data and the regional climate projections from SMHI_ECHAM5). This worked example is fully reproducible, as the data is available with the `mopa` package. 
 
 ```r
 data(Oak_phylo2)
 data(biostackENSEMBLES)
 ```
+Object `biostackENSEMBLES` is a list with two RasterStacks (see section [2.1. Data preprocessing](https://github.com/SantanderMetGroup/mopa/wiki/Data%20preprocessing)), the first contains variables for the reference period ($baseline) and the second for the future period 2071-2100 ($future_71_100_SMHI_ECHAM5). 
 
 ```r
-# Extract raster values at grid coordinates
-ac <- xyFromCell(biostackENSEMBLES$baseline$bio2, 1:ncell(biostackENSEMBLES$baseline$bio2))
-ex <- extract(biostackENSEMBLES$baseline$bio2, ac)
+spplot(biostackENSEMBLES$baseline)
+```
+The spatial sampling background is given by the environmental data used for modelling. Thus, we can extract a grid (class `SpatialPoints`) from any of the rasters inside `biostackENSEMBLES$baseline` with function background.
 
-# Convert to a Spatial object and define projection
-sp_grid_world <- SpatialPoints(ac[-which(is.na(ex)), ])
-projection(sp_grid_world) <- CRS("+proj=longlat +init=epsg:4326")
+```r
+sp_grid <- background(biostackENSEMBLES$baseline$bio2)
+```
+In case we want to delimit the background to a smaller area (i.e. the bounding coordinates of the presence data distribution), function `delimit` can be applied, which returns polygon/s data of the spatial delimitation for each phylogeny and also the corresponging coordinates in a matrix or matrixes (del$bbs.grid in the following example).
+```r
+bc <- boundingCoords(presences)
+bc
+##$H11
+##[1] -7.97 13.87 37.89 58.48
 
+##$H5
+##[1]  3.42 31.00 37.67 60.99
 ```
 
 ```r
-del <- delimit(bounding.coords = c(-10, 35, 30, 70), grid = sp_grid_world)
-bg <- del$bbs.grid
+del <- delimit(bounding.coords = bc, grid = sp_grid)
+str(del$bbs.grid)
+```
+In this case, we are using the whole study domain for both phylogenies, thus we need to prepare the bounding coordinates the following way:
+
+```r
+bc <- rep(list(boundingCoords(coordinates(sp_grid))), length(presences))
+names(bc) <- names(presences)
+bc
+##$H11
+##[1] -23.28691  75.00081  25.49938  71.51928
+
+##$H5
+##[1] -23.28691  75.00081  25.49938  71.51928
+```
+
+
+del <- delimit(bounding.coords = bc, grid = sp_grid)
 ```
 
 #TS method
 
 ```r
 #step1
-unsuitable.bg <-OCSVMprofiling(xy = presences,
+unsuitable.bg <- OCSVMprofiling(xy = presences,
                                varstack = biostackENSEMBLES$baseline,
                                bbs.grid = bg)
 
 #step2
-ext <- bgRadio(xy = presences, bounding.coords = c(-10, 35, 30, 70),
+ext <- bgRadio(xy = presences, 
                bg.absence = unsuitable.bg$absence,
                start = 0.249, by = 0.249,
                unit = "decimal degrees")
+
 ```
 
 ```r
