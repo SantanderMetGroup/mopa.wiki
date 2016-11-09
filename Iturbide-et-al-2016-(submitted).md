@@ -32,7 +32,6 @@ In this case, we are using the whole study domain for both phylogenies, thus we 
 
 ```r
 bc <- rep(list(boundingCoords(coordinates(sp_grid))), length(presences))
-names(bc) <- names(presences)
 bc
 ##$H11
 ##[1] -23.28691  75.00081  25.49938  71.51928
@@ -42,7 +41,7 @@ bc
 ```
 
 ```r
-del <- delimit(bounding.coords = bc, grid = sp_grid)
+del <- delimit(bounding.coords = bc, grid = sp_grid, names = names(presences))
 ```
 
 #TS method
