@@ -31,17 +31,13 @@ str(del$bbs.grid)
 In this case, we are using the whole study domain for both phylogenies, thus we need to prepare the bounding coordinates the following way:
 
 ```r
-bc <- rep(list(boundingCoords(coordinates(sp_grid))), length(presences))
+bc <- boundingCoords(coordinates(sp_grid))
 bc
-##$H11
-##[1] -23.28691  75.00081  25.49938  71.51928
-
-##$H5
 ##[1] -23.28691  75.00081  25.49938  71.51928
 ```
 
 ```r
-del <- delimit(bounding.coords = bc, grid = sp_grid, names = names(presences))
+del <- delimit(bounding.coords = bc, grid = sp_grid)
 ```
 
 #TS method
@@ -50,11 +46,11 @@ del <- delimit(bounding.coords = bc, grid = sp_grid, names = names(presences))
 #step1
 unsuitable.bg <- OCSVMprofiling(xy = presences,
                                varstack = biostackENSEMBLES$baseline,
-                               bbs.grid = bg)
+                               bbs.grid = del$bbs.grid)
 
 #step2
 ext <- bgRadio(xy = presences, 
-               bg.absence = unsuitable.bg$absence,
+               background = unsuitable.bg$absence,
                start = 0.249, by = 0.249,
                unit = "decimal degrees")
 
@@ -63,9 +59,9 @@ ext <- bgRadio(xy = presences,
 ```r
 pa_TS <- list()
 for (i in 1:10){
-  pa_TS[[i]] <-PseudoAbsences(xy = presences, bg.grids = ext,
-                              exclusion.buffer = 0.249,
-                              prevalence = 0.5, kmeans = FALSE) 
+  pa_TS[[i]] <- pseudoAbsences(xy = presences, background = ext,
+                               exclusion.buffer = 0.249,
+                               prevalence = 0.5, kmeans = FALSE) 
 }
 
 presaus.TS <- list()
@@ -73,8 +69,16 @@ for(i in 1:10){
 presaus.TS[[i]] <- bindPresAbs(presences = presences, absences = pa_TS[[i]])
 }
 ```
-
-
+```r
+ presaus.RS <- list()
+ for (i in 1:10){
+   pa_RS <- pseudoAbsences(xy = presences, background = del$bbs.grid,
+                               exclusion.buffer = 0.249,
+                               prevalence = 0.5, kmeans = FALSE) 
+   presaus.RS[[i]] <- bindPresAbs(presences, pa_RS)
+ }
+```
+###Modelling
 ```r
 dirs <- paste("mydirectory/modTS/round",1:10, sep="")
 sapply(1:10, function(x){dir.create(dirs[x])})
@@ -128,6 +132,14 @@ mars.models[[i]] <- loadDefinitiveModel(ind.mars.TS[[i]], slot = "allmod")
 glm.models[[i]] <- loadDefinitiveModel(ind.glm.TS[[i]], slot = "allmod")
 }
 ```
+###RS method
+```r
+dirsRS <- paste("mydirectory/modRS/round",1:10, sep="")
+sapply(1:10, function(x){dir.create(dirs[x])})
+
+
+```
+
 
 ```r
 #predictions
