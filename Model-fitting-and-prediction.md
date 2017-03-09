@@ -1,8 +1,24 @@
 ### Data pre-processing
 
-RSEP and TS. See section 
+RSEP and TS. See section [Pseudoa-bsence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence%20data%20generation).
 
-RSEP
+```r
+data(biostack)
+projection(biostack$baseline) <- CRS("+proj=longlat +init=epsg:4326")
+r <- biostack$baseline$bio2
+bg <- backgroundGrid(raster = r)
+```
+
+RSEP:
+```r
+bg.profiled <-OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, background = bg$xy)
+RSEP_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.profiled$absence, exclusion.buffer = 0.083*10, 
+```
+TS:
+```r
+bg.extents <- bgRadio(xy = Oak_phylo2, background = bg$xy, start = 0.166, by = 0.083*10, unit = "decimal degrees")
+TS_random <-pseudoAbsences(xy = Oak_phylo2, background = bg$xy, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
+```
 
 ### Model fitting
 
@@ -45,6 +61,7 @@ Once the optimal SDMs are chosen, we can generate the resulting suitability maps
 
 Predictions for reference period:
 ```r
+prdRSEP <- mopaPredict(models = modsRSEP, varstack = biostack$baseline)
 prdTS <- mopaPredict(models = modsTS, varstack = biostack$baseline)
 spplot(stack(prdTS))
 ```
@@ -53,10 +70,22 @@ spplot(stack(prdTS))
 Predictions for future period:
 
 ```r
+prdRSEP.fut <- mopaPredict(models = modsRSEP, varstack = biostack$future)
 prdTS.fut <- mopaPredict(models = modsTS, varstack = biostack$future)
 spplot(stack(prdTS.fut))
 ```
 
 ![](http://meteo.unican.es/work/mopa/wiki/figs/prdTS.fut.png)
 
+
+### Niche overlap
+
+function `nicheOver`
+
+```r
+no <- nicheOver(stack(unlist(list("TS" = prdTS, "RSEP" = prdRSEP))), metric = "D")
+library(lattice)
+levelplot(no, col.regions = rev(terrain.colors(16)))
+```
+![](http://meteo.unican.es/work/mopa/wiki/figs/no.png)
 
