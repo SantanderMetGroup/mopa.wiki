@@ -1,11 +1,10 @@
 
 
-In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in Iturbide et al., 2015.
+In this section we illustrate the steps that are followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in Iturbide et al., 2015.
 
-###RSEP: environmental profiling and pseudo-absence generation (2 steps)
+###RSEP: environmental profiling + pseudo-absence generation (2 steps)
 
-The first step is the selection of the environmentally unsuitable areas using a presence-only algorithm. In mopa this is done using a support vector machine based algorithm that performs a preliminary binary classification of the study
-region (suitable/unsuitable) using as input the environmental conditions of the presence localities. This is done by function `OCSVMprofiling` which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
+The first step is to perform a preliminary binary classification of the background (suitable/unsuitable) using as input the environmental conditions of the presence localities. In `mopa`, this is done by applying a support vector machine based algorithm with function `OCSVMprofiling`, which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
 
 ```r
 bg.profiled <- OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, background = bg$xy)
@@ -17,23 +16,16 @@ points(bg.profiled$presence$H11, pch = "*", col = "pink2", cex = 0.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps4.png)
 
-If the RSEP method (as described in Iturbide et al., 2015) is selected for pseudo-absence data generation, only the first step is needed, thus, at this point we can create random pseudo-absences in the unsuitable background and perform SDM. The same functions as in the TS and TSKM methods are used for this purpose, these are `pseudoAbsences`, `mopaFitting`, `extractFromModel` and `mopaPredict` which are detailed in the following sections.
+If the RSEP method (as described in Iturbide et al., 2015) is selected for pseudo-absence data generation, at this point, we can create random pseudo-absences in the unsuitable background with function `pseudoAbsences`. This function creates pseudo-absences either at random or using the k-means clustering approach. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments `prevalence` and `exclusion.buffer`. In the next example, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 50 km distance to presences (exclusion buffer).
 
 ```r
-# Pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer)
-RSEP_random  <- pseudoAbsences(xy = Oak_phylo2, background = bg.profiled$absence, exclusion.buffer = 0.083*10, prevalence = 0.5, kmeans = FALSE)
-
-# Modelling
-fittingRSEP <- mopaFitting(y = RSEP_random, x = biostack$baseline, k = 10, algorithm = "glm", threshold = NULL)
-# Extract model class object
-modsRSEP <- extractFromModel(models = fittingRSEP, value = "model")
-# Predict
-prdRSEP <- mopaPredict(models = modsRSEP, varstack = biostack$baseline)
+#
+RSEP_random  <- pseudoAbsences(xy = Oak_phylo2, background = bg.profiled$absence, exclusion.buffer = 0.083*5, prevalence = 0.5)
 ```
 
 ###TS: environmental profiling + limit background to different distances + pseudo-absence generation (3 steps)
 
-In the second step, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Several functions are involved in this step. Function `backgroundRadios` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 10 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
+If the TS method is the choice for modeling, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Function `backgroundRadios` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 100 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
 
 ```r
 bg.extents <- backgroundRadios(xy = Oak_phylo2, background = bg.profiled$absence, start = 0.166, by = 0.083*10, unit = "decimal degrees")
@@ -46,9 +38,8 @@ points(Oak_phylo2$H11, pch = ".", cex = 1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/bg.extents.png)
 
-Function `PseudoAbsences` creates pseudo-absences either at random (TS method) or using the k-means clustering approach (TSKM method) for all the background extents considered. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments `prevalence` and `exclusion.buffer`.
 
-In the example below, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 50 km distance to presences (exclusion buffer).
+In the example below, pseudo-absences are generated for each background extent, at random and keeping a 50 km distance to presences (exclusion buffer). In this case, 3 times more pseudo-absences than the number of presences (prevalence) are generated in each background extent.
 
 ```r
 TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
@@ -64,7 +55,7 @@ points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 1.5)
 
 ###TSKM: environmental profiling + limit background to different distances + pseudo-absence generation with k-means clustering (3 steps)
 
-In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
+In the example below, pseudo-absences are generated with k-means clustering, for which parameters `kmeans` and `varstack` are specified.
 
 ```r
 TSKM <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = TRUE, varstack = biostack$baseline)
@@ -95,4 +86,4 @@ If we want to apply the RS method (random sampling of the whole study domain) we
 
 `backgroundGrid + pseudoAbsences`
 
-The rest of the functions for modeling, predicting, etc. (e.g. `mopaFitting`) are common to all pseudo-absence generation methods (see section [Model fitting and prediction](https://github.com/SantanderMetGroup/mopa/wiki/Model%20fitting%20and%20prediction)).
+The rest of the functions in `mopa` (e.g. `mopaFitting`) are common to all pseudo-absence generation methods (see section [Model fitting and prediction](https://github.com/SantanderMetGroup/mopa/wiki/Model%20fitting%20and%20prediction)).
