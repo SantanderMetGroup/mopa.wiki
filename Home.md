@@ -16,7 +16,7 @@ NOTE: Most functions presented are implemented in mopa. In the few cases in whic
  1. [Data formats and pre-processing](https://github.com/SantanderMetGroup/mopa/wiki/Data formats and preprocessing)
  2. [Pseudoabsence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence data generation)
  3. [Model fitting and prediction](https://github.com/SantanderMetGroup/mopa/wiki/Model fitting and prediction)
- 4. 
+ 4. [Further options to asses model performace](https://github.com/SantanderMetGroup/mopa/wiki/Further options to asses model performace)
 
 
 
