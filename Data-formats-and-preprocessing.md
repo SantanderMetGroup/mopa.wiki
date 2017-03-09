@@ -31,18 +31,16 @@ spplot(biostack$baseline)
 
 ###Background grid
 
-The regularly distributed grid points covering the continental area can be created from the environmental rasters with functions from the `raster` and `sp` packages as follows:
-Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points (e.g. sp_grid_world). A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
+The regularly distributed grid points covering the continental area can be created from the environmental rasters that are used for modeling. Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points (e.g. sp_grid_world). A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
 
 ```r
-projection(biostack$baseline) <- CRS("+proj=longlat +init=epsg:4326")
+# extract a raster object to be used as reference 
 projection(biostack$baseline) <- CRS("+proj=longlat +init=epsg:4326")
 r <- biostack$baseline$bio2
 ```
 
 ####Considering the whole study area
-
-Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` are the coordinates of the background grid covering our study area, e.g. object `sp_grid_europe`. 
+If we want to use the whole study area (defined by the raster object used as spatial reference) in the modeling phase, the only object to be passed to function `backgroundGrid` is the reference raster (here `r`). 
 
 ```r
 bg <- backgroundGrid(raster = r)
@@ -59,6 +57,8 @@ for (i in 1:length(Oak_phylo2)){
 
 ####Considering a subdomain
 
+We could also consider a subdomain. If the case, an extent object (type ?extent) is passed to parameter `spatial.subset`.
+
 ```r
 bg.subdomain <- backgroundGrid(raster = r, spatial.subset = extent(c(-10,35,45,65)))
 plot(bg.subdomain$plygons, asp = 1)
@@ -71,7 +71,7 @@ for (i in 1:length(Oak_phylo2)){
 
 
 ####Bounded study area around presences
-If we want to bound the modelling area to the species distribution domain, the object to be passed to function `boundingCoords` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
+Alternatively, if we want to bound the modeling area to the species distribution domain, the object to be passed to  `spatial.subset` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
 
 
 
