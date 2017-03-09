@@ -1,44 +1,37 @@
 ### Data pre-processing
 
-RSEP and TS. See section [Pseudoa-bsence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence%20data%20generation).
+In this section we will consider the RSEP and TS methods for pseudo-absence data generation. See section [Pseudoa-bsence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence%20data%20generation), for a full worked example on generating pseudo-absences with `mopa`.
 
 ```r
 data(biostack)
 projection(biostack$baseline) <- CRS("+proj=longlat +init=epsg:4326")
 r <- biostack$baseline$bio2
 bg <- backgroundGrid(raster = r)
-```
 
-RSEP:
-```r
-bg.profiled <-OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, background = bg$xy)
+#RSEP pseudo-absences:
+bg.profiled <- OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, background = bg$xy)
 RSEP_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.profiled$absence, exclusion.buffer = 0.083*10, 
-```
-TS:
-```r
+
+#TS pseudo-absences:
 bg.extents <- bgRadio(xy = Oak_phylo2, background = bg$xy, start = 0.166, by = 0.083*10, unit = "decimal degrees")
-TS_random <-pseudoAbsences(xy = Oak_phylo2, background = bg$xy, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
+TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg$xy, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
 ```
 
 ### Model fitting
 
-The `mopaFitting` function performs the species distribution modeling and the k-fold cross-validation for a set of presence/absence data per species, corresponding to different background extents. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”glm” modelling algorithm.
+The `mopaFitting` function performs the species distribution modeling and the k-fold cross-validation for a set of presence/absence data per species. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”glm” modelling algorithm.
 
 ```r
 fittingRSEP <- mopaFitting(y = RSEP_random, x = biostack$baseline, k = 10, algorithm = "glm")
 ```
-
-In the third step, AUCs obtained and corresponding extents are fitted to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the definitive to predict suitability probabilities in the study area.
-
-We next indicate how to plot the results of the optimal spatial extent selection using the lattice package. First we load the data generated with the `allModeling` function and extract the corresponding AUC values. Function `loadTestValues` loads and stores AUC data in a matrix:
-
-Model fitting is done by function `indextent`, that internally uses the `nls` function of R package `stats`. An index of the threshold extents is obtained. A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is also returned if
-argument `diagrams` is set to `TRUE`.
+If TS pseudo-absences are used, `mopaFitting` performs the species distribution modelling for each different background extent and fits obtained AUCs (corresponding to different background extents) to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the one returned by `mopaFitting` and therefore the definitive to predict suitability probabilities in the study area. Besides, if argument `diagrams` is set to TRUE, A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is printed in the plotting environment:
 
 ```r
 fittingTS <- mopaFitting(y = TS_random, x = biostack$baseline, k = 10, algorithm = "glm", diagrams = T)
 
 ```
+![](http://meteo.unican.es/work/mopa/wiki/figs/aucextents.png)
+
 
 For each modeled phylogeny the output list contains the following components: 
 
@@ -49,7 +42,7 @@ For each modeled phylogeny the output list contains the following components:
 (5)fold.models: fitted model with partitioned data
 (6)ObsPred: Observations and cross model prediction.
 
-To extract a particular component for multiple phylogenies or species at once function `extractFromModel` is applied. Next, we extract "model" for predicting later.
+To extract a particular component for multiple phylogenies or species at once, function `extractFromModel` is applied. Next, we extract "model" for predicting later.
 
 ```r
 modsTS <- extractFromModel(models = fittingTS, value = "model")
@@ -57,7 +50,7 @@ modsTS <- extractFromModel(models = fittingTS, value = "model")
 
 ### Prediction
 
-Once the optimal SDMs are chosen, we can generate the resulting suitability maps with function `mopaPredict`. 
+To predict, function `mopaPredict` is used.
 
 Predictions for reference period:
 ```r
@@ -80,7 +73,7 @@ spplot(stack(prdTS.fut))
 
 ### Niche overlap
 
-function `nicheOver`
+Function `nicheOver` computes niche overlap among rasters in a RasterStack, for example:
 
 ```r
 no <- nicheOver(stack(unlist(list("TS" = prdTS, "RSEP" = prdRSEP))), metric = "D")
@@ -89,3 +82,4 @@ levelplot(no, col.regions = rev(terrain.colors(16)))
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/no.png)
 
+In the above image we see the level of overlap that exists between projected suitabilities considering both phylogenies and both pseudo-absence generation methods.
