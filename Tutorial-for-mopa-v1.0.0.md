@@ -42,7 +42,7 @@ projection(biostack$baseline) <- CRS("+proj=longlat +init=epsg:4326")
 r <- biostack$baseline$bio2
 ```
 
-####Considering the whole study area
+#####Considering the whole study area
 
 Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` are the coordinates of the background grid covering our study area, e.g. object `sp_grid_europe`. 
 
@@ -59,6 +59,7 @@ for (i in 1:length(Oak_phylo2)){
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/bg.pdf)
 
+#####Considering a subdomain
 
 ```r
 bg.subdomain <- backgroundGrid(raster = r, spatial.subset = extent(c(-10,35,45,65)))
@@ -71,7 +72,7 @@ for (i in 1:length(Oak_phylo2)){
 ![](http://meteo.unican.es/work/mopa/wiki/figs/bg.subdomain.png)
 
 
-####Bounded study area around presences
+#####Bounded study area around presences
 If we want to bound the modelling area to the species distribution domain, the object to be passed to function `boundingCoords` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
 
 
@@ -91,11 +92,10 @@ for (i in 1:length(Oak_phylo2)){
 
 ###Generating pseudo-absences
 
-####Three-step pseudo-absences generation
 
 In this section we illustrate the steps followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in Iturbide et al., 2015.
 
-#####RSEP: environmental profiling and pseudo-absence generation (2 steps)
+####RSEP: environmental profiling and pseudo-absence generation (2 steps)
 
 The first step is the selection of the environmentally unsuitable areas using a presence-only algorithm. In mopa this is done using a support vector machine based algorithm that performs a preliminary binary classification of the study
 region (suitable/unsuitable) using as input the environmental conditions of the presence localities. This is done by function `OCSVMprofiling` which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
@@ -124,7 +124,7 @@ modsRSEP <- extractFromModel(models = fittingRSEP, value = "model")
 prdRSEP <- mopaPredict(models = modsRSEP, varstack = biostack$baseline)
 ```
 
-#####TS: environmental profiling + limit bakground to different extents + pseudo-absence generation (3 steps)
+####TS: environmental profiling + limit bakground to different extents + pseudo-absence generation (3 steps)
 
 In the second step, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Several functions are involved in this step. Function `bgRadio` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 10 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
 
@@ -155,7 +155,7 @@ points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/TS_random.png)
 
-######TSKM: environmental profiling + limit baCkground to different extents + pseudo-absence generation with k-means clustering (3 steps)
+####TSKM: environmental profiling + limit baCkground to different extents + pseudo-absence generation with k-means clustering (3 steps)
 
 In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
