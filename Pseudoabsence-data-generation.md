@@ -69,7 +69,9 @@ points(Oak_phylo2$H11, col= "blue", pch=".", cex=1.5)
 
 ### Other methods for pseudo-absence data generation
 
-We can combine functions in mopa to apply alternative methods of pseudo-absence data generation. Functions performing each step in RSEP, TS and TSKM are indicated in the conceptual diagram of the manuscript (Fig. 2). Functions involved in the TS and TSKM methods are:
+We can combine functions in mopa to apply alternative methods of pseudo-absence data generation. Functions performing each step in RSEP, TS and TSKM that are indicated in the conceptual diagram of the manuscript (Fig. 2) are deprecated in the present package version, however, the new functions are here indicated:
+
+ Functions involved in the TS and TSKM methods are:
 
 `backgroundGrid + OCSVMprofiling + backgroundRadios + pseudoAbsences`
 
