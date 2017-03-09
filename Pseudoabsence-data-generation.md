@@ -8,7 +8,7 @@ The first step is the selection of the environmentally unsuitable areas using a 
 region (suitable/unsuitable) using as input the environmental conditions of the presence localities. This is done by function `OCSVMprofiling` which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
 
 ```r
-bg.profiled <-OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, background = bg$xy)
+bg.profiled <- OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, background = bg$xy)
 
 # Plot areas predicted as suitable (presence) and unsuitable
 # (absence) for group H11
@@ -51,7 +51,7 @@ Function `PseudoAbsences` creates pseudo-absences either at random (TS method) o
 In the example below, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 50 km distance to presences (exclusion buffer).
 
 ```r
-TS_random <-pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
+TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
 
 
 # Plot presences/pseudo-absences for group H11 considering the background extent of 1020 km (green)
@@ -67,7 +67,7 @@ points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 1.5)
 In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
 ```r
-TSKM <-pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = TRUE, varstack = biostack$baseline)
+TSKM <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = TRUE, varstack = biostack$baseline)
 
 # Plot presences/pseudo-absences for group H11 considering the background extent of 120 km
 plot(bg.extents$H11$km2920, pch="*", col= "grey", cex=.5, asp=1)
