@@ -95,4 +95,4 @@ If we want to apply the RS method (random sampling of the whole study domain) we
 
 `backgroundGrid + pseudoAbsences`
 
-The rest of the functions for modeling and predicting (`mopaFitting + mopaPredict`) are common to all pseudo-absence generation methods see(section .
+The rest of the functions for modeling and predicting (`mopaFitting + mopaPredict`) are common to all pseudo-absence generation methods see(section [Model fitting and prediction](https://github.com/SantanderMetGroup/mopa/wiki/Model%20fitting%20and%20prediction).
