@@ -31,12 +31,12 @@ modsRSEP <- extractFromModel(models = fittingRSEP, value = "model")
 prdRSEP <- mopaPredict(models = modsRSEP, varstack = biostack$baseline)
 ```
 
-###TS: environmental profiling + limit bakground to different extents + pseudo-absence generation (3 steps)
+###TS: environmental profiling + limit background to different distances + pseudo-absence generation (3 steps)
 
-In the second step, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Several functions are involved in this step. Function `bgRadio` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 10 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
+In the second step, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Several functions are involved in this step. Function `backgroundRadios` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 10 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
 
 ```r
-bg.extents <- bgRadio(xy = Oak_phylo2, background = bg.profiled$absence, start = 0.166, by = 0.083*10, unit = "decimal degrees")
+bg.extents <- backgroundRadios(xy = Oak_phylo2, background = bg.profiled$absence, start = 0.166, by = 0.083*10, unit = "decimal degrees")
 
 # Plot presences for group H11 and background extents of 120, 520 and 1020 km
 plot(bg.extents$H11$km1020, col = "green4", pch = "*", asp = 1)
@@ -62,7 +62,7 @@ points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/TS_random.png)
 
-###TSKM: environmental profiling + limit baCkground to different extents + pseudo-absence generation with k-means clustering (3 steps)
+###TSKM: environmental profiling + limit background to different distances + pseudo-absence generation with k-means clustering (3 steps)
 
 In the example below, pseudo-absences are generated with k-means clustering, in equal number to presences (prevalence) and keeping a 10 km distance to presences (exclusion buffer).
 
@@ -81,7 +81,7 @@ points(Oak_phylo2$H11, col= "blue", pch=".", cex=1.5)
 
 We can combine functions in mopa to apply alternative methods of pseudo-absence data generation. Functions performing each step in RSEP, TS and TSKM are indicated in the conceptual diagram of the manuscript (Fig. 2). Functions involved in the TS and TSKM methods are:
 
-`backgroundGrid + OCSVMprofiling + bgRadio + pseudoAbsences`
+`backgroundGrid + OCSVMprofiling + backgroundRadios + pseudoAbsences`
 
 while the RSEP method only applies the first step of the Three-step methods, being the involved functions:
 
@@ -89,7 +89,7 @@ while the RSEP method only applies the first step of the Three-step methods, bei
 
 If we want to establish a threshold distance of the background but are not interested in doing an environmental profiling of the background in the previous step, we can combine functions this way:
 
-`backgroundGrid + bgRadio + pseudoAbsences`
+`backgroundGrid + backgroundRadios + pseudoAbsences`
 
 If we want to apply the RS method (random sampling of the whole study domain) we just need to use:
 
