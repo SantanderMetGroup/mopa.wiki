@@ -1,4 +1,10 @@
+### Data pre-processing
 
+RSEP and TS. See section 
+
+RSEP
+
+### Model fitting
 
 The `mopaFitting` function performs the species distribution modeling and the k-fold cross-validation for a set of presence/absence data per species, corresponding to different background extents. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”glm” modelling algorithm.
 
@@ -32,6 +38,9 @@ To extract a particular component for multiple phylogenies or species at once fu
 ```r
 modsTS <- extractFromModel(models = fittingTS, value = "model")
 `````
+
+### Prediction
+
 Once the optimal SDMs are chosen, we can generate the resulting suitability maps with function `mopaPredict`. 
 
 Predictions for reference period:
