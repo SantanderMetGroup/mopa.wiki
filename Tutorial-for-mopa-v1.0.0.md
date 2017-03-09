@@ -17,7 +17,7 @@ for (i in 1:length(Oak_phylo2)) {
 }
 
 ```
-![](http://meteo.unican.es/work/mopa/wiki/figs/datapreprocessing1.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/map_distribution.pdf)
 
 ####Environmental variables
 
@@ -25,49 +25,31 @@ Predictor variables are typically stored in raster files. The different raster l
 
 ```r
 # RatserStack of environmental variables
-data(biostack)
-plot(biostack)
+data(biostackENSEMBLES)
+spplot(biostackENSEMBLES$baseline)
 ```
 
-![](http://meteo.unican.es/work/mopa/wiki/figs/datapreprocessing2.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/biostack.pdf)
 
 ####Background grid
 
 The regularly distributed grid points covering the continental area can be created from the environmental rasters with functions from the `raster` and `sp` packages as follows:
-
-```r
-# Extract raster values at grid coordinates
-ac <- xyFromCell(biostack[[1]], 1:ncell(biostack[[1]]))
-ex <- extract(biostack[[1]], ac)
-# Convert to a Spatial object and define projection
-sp_grid_world <- SpatialPoints(ac[-which(is.na(ex)), ])
-projection(sp_grid_world) <- CRS("+proj=longlat +init=epsg:4326")
-```
-For ease of use, the previous steps can be skipped, as the `sp_grid_world` object is already included in the `mopa` package, covering the whole world at 10 km resolution.
-
-```r
-data(sp_grid_world)
-```
-There is another `SpatialPoints` object available, this is `sp_grid_europe`, and covers Europe at 30km resolution.
-
-```r
-data(sp_grid_europe)
-```
-###Delimit the study area (modelling background)
-
-Function `boundingCoords` creates a matrix of bounding coordinates around a set of localities. 
-
 Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points (e.g. sp_grid_world). A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
 
-####Bounded study area around presences
-
-If we want to bound the modelling area to the species distribution domain, the object to be passed to function `boundingCoords` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
-
 ```r
-oak.extension <- boundingCoords(xy = Oak_phylo2)
+projection(biostackENSEMBLES$baseline) <- CRS("+proj=longlat +init=epsg:4326")
+projection(biostackENSEMBLES$baseline) <- CRS("+proj=longlat +init=epsg:4326")
+r <- biostackENSEMBLES$baseline$bio2
 ```
 
+####Considering the whole study area
+
+Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` are the coordinates of the background grid covering our study area, e.g. object `sp_grid_europe`. 
+
 ```r
+bg <- backgroundGrid(raster = r)
+
+
 box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid_europe)
 # Plot presences and bounding boxes
 plot(box.grid$bbs, asp = 1)
@@ -77,13 +59,19 @@ for (i in 1:length(Oak_phylo2)){
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/datapreprocessing3.png)
 
-####Considering the whole study area
 
-Alternatively, if we prefer to use the whole study area in the modelling phase, the object to be passed to function `boundingCoords` are the coordinates of the background grid covering our study area, e.g. object `sp_grid_europe`. 
+```r
+bg.subdomain <- backgroundGrid(raster = r, spatial.subset = extent(c(-10,35,45,65)))
+
+```
+####Bounded study area around presences
+If we want to bound the modelling area to the species distribution domain, the object to be passed to function `boundingCoords` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
+
 
 
 ```r
-oak.extension <- boundingCoords(xy =  rep(list(coordinates(sp_grid_europe)), length(Oak_phylo2)))
+bg.species <- backgroundGrid(raster = r, spatial.subset = Oak_phylo2)
+
 ```
 ```r
 box.grid <- delimit(bounding.coords = oak.extension, grid = sp_grid_europe, names = "europe")
@@ -94,3 +82,10 @@ for (i in 1:length(Oak_phylo2)){
 }
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/datapreprocessing4.png)
+
+
+
+###Generating pseudo-absences
+
+
+
