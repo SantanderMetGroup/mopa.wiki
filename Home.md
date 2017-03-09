@@ -7,7 +7,7 @@ NOTE: Most functions presented are implemented in mopa. In the few cases in whic
 
 ---
 
-0. mopa v0.4.0
+0. mopa v1.0.0
 1. [Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
 2. Modelling
  1. [Data pre-processing ](https://github.com/SantanderMetGroup/mopa/wiki/Data preprocessing)
