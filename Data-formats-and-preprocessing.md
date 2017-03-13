@@ -87,5 +87,5 @@ for (i in 1:length(Oak_phylo2)){
 ![](http://meteo.unican.es/work/mopa/wiki/figs/bg.species.png)
 
 ***
-[go to next section](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence%20data%20generation)
+[go to next section -->](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence%20data%20generation)
 ***
