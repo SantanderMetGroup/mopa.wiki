@@ -73,8 +73,9 @@ Argument `realizations` in function `pseudo-absences` allows to generate several
 ```r
 TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, realizations = 10,
                             exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
--->
+
 ```
+-->
 
 ### Other methods for pseudo-absence data generation
 
