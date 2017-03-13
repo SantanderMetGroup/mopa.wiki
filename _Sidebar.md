@@ -7,3 +7,4 @@
  2. [Pseudo-absence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence data generation)
  3. [Model fitting and prediction](https://github.com/SantanderMetGroup/mopa/wiki/Model fitting and prediction)
  4. [Further options to assess model performace](https://github.com/SantanderMetGroup/mopa/wiki/Further options to assess model performace)
+ 5. [Analysis of SDM projections](https://github.com/SantanderMetGroup/mopa/wiki/Analysis-of-SDM-projections)
