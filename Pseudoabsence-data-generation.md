@@ -47,7 +47,7 @@ TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.
 # Plot presences/pseudo-absences for group H11 considering the background extent of 1020 km (green)
 plot(bg.extents$H11$km2920, pch = "*", col = "grey", cex = .5, asp = 1)
 points(bg.extents$H11$km1020, pch = 18, col = "green4", cex =.5)
-points(TS_random$H11$km1020, col= "red", pch = ".", cex = 1.5)
+points(TS_random$realization01$H11$km1020, col= "red", pch = ".", cex = 1.5)
 points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/TS_random.png)
@@ -62,7 +62,7 @@ TSKM <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, exclusion.buffe
 # Plot presences/pseudo-absences for group H11 considering the background extent of 120 km
 plot(bg.extents$H11$km2920, pch="*", col= "grey", cex=.5, asp=1)
 points(bg.extents$H11$km1020, pch=18, col= "green4", cex=.5)
-points(TSKM$H11$km1020, col= "red", pch=".", cex=1.5)
+points(TSKM$realization01$H11$km1020, col= "red", pch=".", cex=1.5)
 points(Oak_phylo2$H11, col= "blue", pch=".", cex=1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/TSKM.png)
