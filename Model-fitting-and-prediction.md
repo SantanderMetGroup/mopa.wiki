@@ -19,15 +19,15 @@ TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg$xy, exclusion.buffe
 
 ### Model fitting
 
-The `mopaFitting` function performs the species distribution modeling and the k-fold cross-validation for a set of presence/absence data per species. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”glm” modelling algorithm.
+The `mopaTrain` function performs the species distribution modeling and the k-fold cross-validation for a set of presence/absence data per species. Algorithms supported are ”glm”, ”svm”, ”maxent”, ”mars”, ”randomForest”, ”cart.rpart” and ”cart.tree”. In the example below, we perform a 10-fold cross validation using the ”glm” modelling algorithm.
 
 ```r
-fittingRSEP <- mopaFitting(y = RSEP_random, x = biostack$baseline, k = 10, algorithm = "glm")
+glmRSEP <- mopaTrain(y = RSEP_random, x = biostack$baseline, k = 10, algorithm = "glm")
 ```
-If TS pseudo-absences are used, `mopaFitting` performs the species distribution modelling for each different background extent and fits obtained AUCs (corresponding to different background extents) to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the one returned by `mopaFitting` and therefore the definitive to predict suitability probabilities in the study area. Besides, if argument `diagrams` is set to TRUE, A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is printed in the plotting environment:
+If TS pseudo-absences are used, `mopaTrain` performs the species distribution modeling for each different background extent and fits obtained AUCs (corresponding to different background extents) to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the one returned by `mopaFitting` and therefore the definitive to predict suitability probabilities in the study area. Besides, if argument `diagrams` is set to TRUE, A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is printed in the plotting environment:
 
 ```r
-fittingTS <- mopaFitting(y = TS_random, x = biostack$baseline, k = 10, algorithm = "glm", diagrams = T)
+glmTS <- mopaTrain(y = TS_random, x = biostack$baseline, k = 10, algorithm = "glm", diagrams = TRUE)
 
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/aucextents.png)
@@ -45,7 +45,7 @@ For each modeled phylogeny the output list contains the following components:
 To extract a particular component for multiple phylogenies or species at once, function `extractFromModel` is applied. Next, we extract "model" for predicting later.
 
 ```r
-modsTS <- extractFromModel(models = fittingTS, value = "model")
+mod.glmTS <- extractFromModel(models = glmTS, value = "model")
 `````
 
 ### Prediction
@@ -54,9 +54,9 @@ To predict, function `mopaPredict` is used.
 
 Predictions for reference period:
 ```r
-prdRSEP <- mopaPredict(models = modsRSEP, varstack = biostack$baseline)
-prdTS <- mopaPredict(models = modsTS, varstack = biostack$baseline)
-spplot(stack(prdTS))
+prd.glmRSEP <- mopaPredict(models = mod.glmRSEP, varstack = biostack$baseline)
+prd.glmTS <- mopaPredict(models = mod.glmTS, varstack = biostack$baseline)
+spplot(stack(prd.glmTS))
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/prdTS.png)
 
