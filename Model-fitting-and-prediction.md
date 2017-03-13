@@ -35,12 +35,15 @@ glmTS <- mopaTrain(y = TS_random, x = biostack$baseline, k = 10, algorithm = "gl
 
 For each modeled phylogeny the output list contains the following components: 
 
-(1)model: fitted model with all data for training
+\itemize{
+
+\item{(1)model}: fitted model with all data for training
 (2)auc: AUC statistic in the cross validation
 (3)kappa: kappa statistic in the cross validation 
 (4)tss: true skill statistic in the cross validation
-(5)fold.models: fitted model with partitioned data
-(6)ObsPred: Observations and cross model prediction.
+(5)fold.models: models fitted with partitioned data for cross validation
+(6)ObsPred: Observations and cross model prediction
+}
 
 To extract a particular component for multiple phylogenies or species at once, function `extractFromModel` is applied. Next, we extract "model" for predicting later.
 
