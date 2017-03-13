@@ -36,7 +36,7 @@ The regularly distributed grid points covering the continental area can be creat
 ```r
 # extract a raster object to be used as reference 
 projection(biostack$baseline) <- CRS("+proj=longlat +init=epsg:4326")
-r <- biostack$baseline$bio2
+r <- biostack$baseline$bio1
 ```
 
 ####Considering the whole study area
