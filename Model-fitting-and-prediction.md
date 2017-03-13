@@ -75,5 +75,6 @@ spplot(stack(prd.glmTS.fut$realization01$MPI))
 ![](http://meteo.unican.es/work/mopa/wiki/figs/prd.glmTS.fut.png)
 
 ***
-[go to next section -->](https://github.com/SantanderMetGroup/mopa/wiki/Analysis-of-SDM-projections)
+[go to next section -->](https://github.com/SantanderMetGroup/mopa/wiki/Further%20options%20to%20assess%20model%20performace)
+go to section [Analysis of SDM projections](https://github.com/SantanderMetGroup/mopa/wiki/Analysis-of-SDM-projections)
 ***
