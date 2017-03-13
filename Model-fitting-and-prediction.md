@@ -24,7 +24,7 @@ The `mopaTrain` function performs the species distribution modeling and the k-fo
 ```r
 glmRSEP <- mopaTrain(y = RSEP_random, x = biostack$baseline, k = 10, algorithm = "glm")
 ```
-If TS pseudo-absences are used, `mopaTrain` performs the species distribution modeling for each different background extent and fits obtained AUCs (corresponding to different background extents) to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the one returned by `mopaFitting` and therefore the definitive to predict suitability probabilities in the study area. Besides, if argument `diagrams` is set to TRUE, A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is printed in the plotting environment:
+If TS pseudo-absences are used, `mopaTrain` performs the species distribution modeling for each different background extent and fits obtained AUCs (corresponding to different background extents) to three non linear models (Michaelis-Menten, exponential2 and exponential3). The model that scores the lowest error is automatically selected to extract the Vm coefficient (equation 1 in the manuscript). Then, the minimum extent at which the AUC surpasses the Vm value is selected as the threshold extent (see Figure 3 in the manuscript), being the corresponding fitted SDM the one returned by `mopaTrain` and therefore the definitive to predict suitability probabilities in the study area. Besides, if argument `diagrams` is set to TRUE, A fitted model plot (as in Fig. 3 in Iturbide et al., 2015) is printed in the plotting environment:
 
 ```r
 glmTS <- mopaTrain(y = TS_random, x = biostack$baseline, k = 10, algorithm = "glm", diagrams = TRUE)
@@ -35,7 +35,7 @@ glmTS <- mopaTrain(y = TS_random, x = biostack$baseline, k = 10, algorithm = "gl
 
 For each modeled phylogeny the output list contains the following components: 
 
- * model}: fitted model with all data for training
+ * model: fitted model with all data for training
  * auc: AUC statistic in the cross validation
  * kappa: kappa statistic in the cross validation 
  * tss: true skill statistic in the cross validation
@@ -46,6 +46,7 @@ For each modeled phylogeny the output list contains the following components:
 To extract a particular component for multiple phylogenies or species at once, function `extractFromModel` is applied. Next, we extract "model" for predicting later.
 
 ```r
+mod.glmRSEP <- extractFromModel(models = glmRSEP, value = "model")
 mod.glmTS <- extractFromModel(models = glmTS, value = "model")
 `````
 
@@ -64,23 +65,10 @@ spplot(stack(prd.glmTS))
 Predictions for future period:
 
 ```r
-prdRSEP.fut <- mopaPredict(models = modsRSEP, varstack = biostack$future)
-prdTS.fut <- mopaPredict(models = modsTS, varstack = biostack$future)
-spplot(stack(prdTS.fut))
+prd.glmRSEP.fut <- mopaPredict(models = mod.glmRSEP, varstack = biostack$future)
+prd.glmTS.fut <- mopaPredict(models = mod.glmTS, varstack = biostack$future)
+spplot(stack(prd.glmTS.fut))
 ```
 
 ![](http://meteo.unican.es/work/mopa/wiki/figs/prdTS.fut.png)
 
-
-### Niche overlap
-
-Function `nicheOver` computes niche overlap among rasters in a RasterStack, for example:
-
-```r
-no <- nicheOver(stack(unlist(list("TS" = prdTS, "RSEP" = prdRSEP))), metric = "D")
-library(lattice)
-levelplot(no, col.regions = rev(terrain.colors(16)))
-```
-![](http://meteo.unican.es/work/mopa/wiki/figs/no.png)
-
-In the above image we see the level of overlap that exists between projected suitabilities considering both phylogenies and both pseudo-absence generation methods.
