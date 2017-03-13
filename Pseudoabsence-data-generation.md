@@ -67,6 +67,15 @@ points(Oak_phylo2$H11, col= "blue", pch=".", cex=1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/TSKM.png)
 
+<!--
+### Performing several realizations of pseudo-absence data
+Argument `realizations` in function `pseudo-absences` allows to generate several realizations of pseudo-absences. In the next example, 10 realizations of TS pseudo-absences are performed.
+```r
+TS_random <- pseudoAbsences(xy = Oak_phylo2, background = bg.extents, realizations = 10,
+                            exclusion.buffer = 0.083*5, prevalence = -0.5, kmeans = FALSE)
+-->
+```
+
 ### Other methods for pseudo-absence data generation
 
 We can combine functions in mopa to apply alternative methods of pseudo-absence data generation. Functions performing each step in RSEP, TS and TSKM that are indicated in the conceptual diagram of the manuscript (Fig. 2) are deprecated in the present package version, however, the new functions are here indicated:
