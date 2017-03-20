@@ -4,7 +4,8 @@ This is a tutorial containing a full worked example of species distribution mode
 
 
 [Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
- mopa v0.4.0
+
+mopa v0.4.0
  1. [Data pre-processing ](https://github.com/SantanderMetGroup/mopa/wiki/Data-preprocessing)
  2. [Pseudo absence data generation and modelling ](https://github.com/SantanderMetGroup/mopa/wiki/Pseudo-absence-data-generation-and-modelling)
 
