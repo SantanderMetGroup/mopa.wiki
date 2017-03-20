@@ -3,7 +3,7 @@ Welcome to the mopa wiki!
 This is a tutorial containing a full worked example of species distribution modelling using different methods for pseudo-absence generation presented in Iturbide et al., 2015, combining environmental profiling and spatial extent restriction of the background (see Fig. 2 in the cited article). We illustrate the steps followed to produce some of the analyses presented in the article using the R package `mopa` (MOdelling Pseudo Absences). With `mopa`, data pre-processing and modeling is easily done in a few command lines.
 
 
-0. [Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
+[Package Installation](https://github.com/SantanderMetGroup/mopa/wiki/installation)
 1. mopa v0.4.0
  1. [Data pre-processing ](https://github.com/SantanderMetGroup/mopa/wiki/Data-preprocessing)
  2. [Pseudo absence data generation and modelling ](https://github.com/SantanderMetGroup/mopa/wiki/Pseudo-absence-data-generation-and-modelling)
