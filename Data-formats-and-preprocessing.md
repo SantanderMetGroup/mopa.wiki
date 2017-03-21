@@ -38,6 +38,7 @@ r <- biostack$baseline$bio1
 ```
 
 ####Considering the whole study area
+
 If we want to use the whole study area (defined by the raster object used as spatial reference) in the modeling phase, the only object to be passed to function `backgroundGrid` is the reference raster (here `r`). 
 
 ```r
