@@ -76,19 +76,24 @@ spplot(stack(prd.glmTS.fut$realization01$H11))
 
 ### Building an ensemble forecast
 
+We can easily build an ensemble forecast by using functionalities from the `raster` package. In the next example we consider an ensemble of 7 climate projections and two SDMs (glm and rf) for phylogeny H11.
+
 ```r
 rfRS <- mopaTrain(y = RS, x = biostack$baseline, k = 10, algorithm = "rf")
 mod.rfRS <- extractFromModel(models = rfRS, value = "model")
 prd.rfRS.fut <- mopaPredict(models = mod.rfRS, varstack = biostack$future)
 
-forecast <- list(prd.glmRS.fut, prd.rfRS.fut)
+prd.glmRS.fut.H11 <- extractFromPrediction(prd.glmRS.fut, "H11")
+prd.rfRS.fut.H11 <- extractFromPrediction(prd.rfRS.fut, "H11")
+
+forecast <- list(prd.glmRS.fut.H11, prd.rfRS.fut.H11)
 ensForecast <- mean(stack(unlist(forecast)))
 sdForecast <- stackApply(stack(unlist(forecast)), indices = rep(1, nlayers(stack(unlist(forecast)))), fun = sd)
 spplot(ensForecast)
-spplot(sdForecast)
+spplot(sdForecast, at = seq(0,1,0.1))
 ```
-![](http://meteo.unican.es/work/mopa/wiki/figs/ensForecast.png)
-![](http://meteo.unican.es/work/mopa/wiki/figs/sdForecast.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/ensForecast_H11.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/sdForecast_H11.png)
 
 ***
 [go to next section -->](https://github.com/SantanderMetGroup/mopa/wiki/Further%20options%20to%20assess%20model%20performace)
