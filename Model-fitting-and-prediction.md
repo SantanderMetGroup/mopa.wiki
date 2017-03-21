@@ -32,7 +32,7 @@ glmTS <- mopaTrain(y = TS, x = biostack$baseline, k = 10, algorithm = "glm", dia
 
 
 ```
-![](http://meteo.unican.es/work/mopa/wiki/figs/aucextents.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/aucextent.png)
 
 
 For each modeled phylogeny the output list contains the following components: 
