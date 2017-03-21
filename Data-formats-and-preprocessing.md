@@ -27,8 +27,6 @@ data(biostack)
 spplot(biostack$baseline)
 ```
 
-![](http://meteo.unican.es/work/mopa/wiki/figs/biostack.pdf)
-
 ###Background grid
 
 The regularly distributed grid points covering the continental area can be created from the environmental rasters that are used for modeling. Function `delimit` creates a rectangular polygon shape from the bounding coordinates and does the intersection of the background points (e.g. sp_grid_world). A list with two objects is obtained: (1)`bbs`: polygon shape of the bounding boxes and (2)`bbs.grid`: a list of data frames of the background point grid limited by the bounding coordinates.
@@ -53,7 +51,7 @@ for (i in 1:length(Oak_phylo2)){
   points(Oak_phylo2[[i]], col = colors()[i*50])
 }
 ```
-![](http://meteo.unican.es/work/mopa/wiki/figs/bg.pdf)
+![](http://meteo.unican.es/work/mopa/wiki/figs/bg.png)
 
 ####Considering a subdomain
 
