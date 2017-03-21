@@ -2,7 +2,7 @@
 
 In this section we illustrate the steps that are followed to generate pseudo-absences following the RSEP, TS and TSKM procedures described in Iturbide et al., 2015.
 
-###RSEP: environmental profiling + pseudo-absence generation (2 steps)
+### RSEP: environmental profiling + pseudo-absence generation (2 steps)
 
 The first step is to perform a preliminary binary classification of the background (suitable/unsuitable) using as input the environmental conditions of the presence localities. In `mopa`, this is done by applying a support vector machine based algorithm with function `OCSVMprofiling`, which runs the one-class support vector machine algorithm (OCSVM) for each Oak group of the example:
 
@@ -22,7 +22,7 @@ If the RSEP method (as described in Iturbide et al., 2015) is selected for pseud
 RSEP_random  <- pseudoAbsences(xy = Oak_phylo2, background = bg.profiled$absence, exclusion.buffer = 0.083*5, prevalence = 0.5)
 ```
 
-###TS: environmental profiling + limit background to different distances + pseudo-absence generation (3 steps)
+### TS: environmental profiling + limit background to different distances + pseudo-absence generation (3 steps)
 
 If the TS method is the choice for modeling, SDMs are performed with pseudo-absences generated into different extents of the unsuitable background. Function `backgroundRadios` performs the partition of the background space considering multiple distance thresholds. In other words, it creates backgrounds of different spatial extent for each species/population. In the example below, extents are created for a sequence of 100 km between distances, from 20 km to half the length of the diagonal of the bounding box, as described in Sec. 2.4 of the manuscript. A list of matrices containing xy coordinates is returned, each matrix corresponding to a different background extent tested.
 
@@ -52,7 +52,7 @@ points(Oak_phylo2$H11, col = "blue", pch = ".", cex = 1.5)
 ```
 ![](http://meteo.unican.es/work/mopa/wiki/figs/TS_random.png)
 
-###TSKM: environmental profiling + limit background to different distances + pseudo-absence generation with k-means clustering (3 steps)
+### TSKM: environmental profiling + limit background to different distances + pseudo-absence generation with k-means clustering (3 steps)
 
 In the example below, pseudo-absences are generated with k-means clustering, for which parameters `kmeans` and `varstack` are specified.
 
