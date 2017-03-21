@@ -14,7 +14,7 @@ bg.profiled <- OCSVMprofiling(xy = Oak_phylo2, varstack = biostack$baseline, bac
 plot(bg.profiled$absence$H11, pch = "*", asp = 1, cex = 0.5)
 points(bg.profiled$presence$H11, pch = "*", col = "pink2", cex = 0.5)
 ```
-![](http://meteo.unican.es/work/mopa/wiki/figs/modellingsteps4.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/bg.profiled.png)
 
 If the RSEP method (as described in Iturbide et al., 2015) is selected for pseudo-absence data generation, at this point, we can create random pseudo-absences in the unsuitable background with function `pseudoAbsences`. This function creates pseudo-absences either at random or using the k-means clustering approach. Prevalence (proportion of presences against pseudo-absences) and the exclusion buffer (minimum distance to be kept to presences without pseudo-absences) can also be set in this function using the arguments `prevalence` and `exclusion.buffer`. In the next example, pseudo-absences are generated at random, in equal number to presences (prevalence) and keeping a 50 km distance to presences (exclusion buffer).
 
