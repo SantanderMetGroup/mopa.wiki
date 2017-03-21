@@ -74,6 +74,22 @@ spplot(stack(prd.glmTS.fut$realization01$H11))
 
 ![](http://meteo.unican.es/work/mopa/wiki/figs/prd.glmTS_fut.png)
 
+### Building an ensemble forecast
+
+```r
+rfRS <- mopaTrain(y = RS, x = biostack$baseline, k = 10, algorithm = "rf")
+mod.rfRS <- extractFromModel(models = rfRS, value = "model")
+prd.rfRS.fut <- mopaPredict(models = mod.rfRS, varstack = biostack$future)
+
+forecast <- list(prd.glmRS.fut, prd.rfRS.fut)
+ensForecast <- mean(stack(unlist(forecast)))
+sdForecast <- stackApply(stack(unlist(forecast)), indices = rep(1, nlayers(stack(unlist(forecast)))), fun = sd)
+spplot(ensForecast)
+spplot(sdForecast)
+```
+![](http://meteo.unican.es/work/mopa/wiki/figs/ensForecast.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/sdForecast.png)
+
 ***
 [go to next section -->](https://github.com/SantanderMetGroup/mopa/wiki/Further%20options%20to%20assess%20model%20performace)
 
