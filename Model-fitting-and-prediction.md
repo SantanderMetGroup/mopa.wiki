@@ -1,4 +1,4 @@
-### Data pre-processing
+### Data pre-processing and pseudo-absence data generation
 
 In this section we will consider the RSEP and TS methods for pseudo-absence data generation. See section [Pseudoa-bsence data generation](https://github.com/SantanderMetGroup/mopa/wiki/Pseudoabsence%20data%20generation), for a full worked example on generating pseudo-absences with `mopa`.
 
