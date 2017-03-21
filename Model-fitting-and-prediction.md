@@ -76,7 +76,7 @@ spplot(stack(prd.glmTS.fut$realization01$H11))
 
 ### Building an ensemble forecast
 
-We can easily build an ensemble forecast by using functionalities from the `raster` package. In the next example we calculate the ensemble mean of 7 climate projections and two SDMs (glm and rf) for phylogeny H11. The standard deviation of the ensemble is also calculated with function `stackApply` from the `raster` package.
+We can easily build an ensemble forecast by using functionalities from the `raster` package. In the next example we calculate the ensemble mean of 7 climate projections and two SDMs (glm and rf) for phylogeny H11. To extract the predictions corresponding to the H11 phylogeny we use function `extractFromPrediction` (package `mopa`). We could also use this function to extract other elements (e.g. climate projection "MPI"). The standard deviation of the ensemble is also calculated with function `stackApply` from the `raster` package.
 
 ```r
 rfRS <- mopaTrain(y = RS, x = biostack$baseline, k = 10, algorithm = "rf")
