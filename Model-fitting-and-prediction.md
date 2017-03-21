@@ -69,10 +69,10 @@ Predictions for future period:
 ```r
 prd.glmRS.fut <- mopaPredict(models = mod.glmRS, varstack = biostack$future)
 prd.glmTS.fut <- mopaPredict(models = mod.glmTS, varstack = biostack$future)
-spplot(stack(prd.glmTS.fut$realization01$MPI))
+spplot(stack(prd.glmTS.fut$realization01$H11))
 ```
 
-![](http://meteo.unican.es/work/mopa/wiki/figs/prd.glmTS.fut.png)
+![](http://meteo.unican.es/work/mopa/wiki/figs/prd.glmTS_fut.png)
 
 ***
 [go to next section -->](https://github.com/SantanderMetGroup/mopa/wiki/Further%20options%20to%20assess%20model%20performace)
