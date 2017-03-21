@@ -69,6 +69,7 @@ for (i in 1:length(Oak_phylo2)){
 
 
 ####Bounded study area around presences
+
 Alternatively, if we want to bound the modeling area to the species distribution domain, the object to be passed to  `spatial.subset` is the known presence localities of the target species. In this case, since the `Oak_phylo2` list contains two groups of points (one for each haplotype considered), a list of two matrices is created.
 
 
